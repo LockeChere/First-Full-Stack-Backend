@@ -1,0 +1,76 @@
+package com.celestriastudios.challengeweek.dao;
+
+import com.celestriastudios.challengeweek.dto.ReservationDTO;
+import com.celestriastudios.challengeweek.models.Dock;
+import com.celestriastudios.challengeweek.models.ship.Ship;
+import com.celestriastudios.challengeweek.models.user.CustomUser;
+import com.celestriastudios.challengeweek.models.user.Reservation;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+public class ReservationDAO {
+
+    private ReservationDTO reservationDTO;
+    private ReservationRepository reservationRepository;
+    private UserRepository userRepository;
+    private ShipRepository shipRepository;
+    private DockRepository dockRepository;
+
+    public ReservationDAO(ReservationRepository reservationRepository, UserRepository userRepository, ShipRepository shipRepository, DockRepository dockRepository) {
+        this.reservationRepository = reservationRepository;
+        this.userRepository = userRepository;
+        this.shipRepository = shipRepository;
+        this.dockRepository = dockRepository;
+    }
+
+    public List<Reservation> getAllReservations() {
+        List<Reservation> reservations = reservationRepository.findAll();
+        return reservations;
+    }
+
+    public Reservation getReservationById(Long id) {
+        return reservationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Reservation not found"));
+    }
+
+    public List<Reservation> getReservationsForUser(Long userId) {
+        return reservationRepository.findByCustomUserId(userId);
+    }
+
+    public Reservation createReservation(Long userId, ReservationDTO reservationDTO) {
+        CustomUser user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Ship ship = shipRepository.findById(reservationDTO.getShipId())
+                .orElseThrow(() -> new RuntimeException("Ship not found"));
+
+        Dock dock = dockRepository.findById(reservationDTO.getDockId())
+                .orElseThrow(() -> new RuntimeException("Dock not found"));
+
+        Reservation reservation = new Reservation();
+        reservation.setShip(ship);
+        reservation.setDock(dock);
+        reservation.setStartTime(reservationDTO.getStartTime());
+        reservation.setEndTime(reservationDTO.getEndTime());
+        reservation.setCustomUser(user);
+
+        dock.setReserved(true);
+
+        return reservationRepository.save(reservation);
+    }
+        //delete reservation
+
+    public void deleteReservation(Long reservationId) {
+        Reservation reservation = reservationRepository.findById(reservationId)
+                .orElseThrow(() -> new RuntimeException("Reservation not found"));
+
+        Dock dock = reservation.getDock();
+        dock.setReserved(false);
+        reservation.setDock(null);
+        reservationRepository.delete(reservation);
+    }
+
+
+}

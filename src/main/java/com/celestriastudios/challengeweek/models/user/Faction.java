@@ -1,4 +1,4 @@
-package com.celestriastudios.challengeweek.models;
+package com.celestriastudios.challengeweek.models.user;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
