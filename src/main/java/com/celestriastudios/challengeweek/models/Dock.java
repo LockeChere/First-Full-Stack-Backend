@@ -1,13 +1,17 @@
 package com.celestriastudios.challengeweek.models;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
 
 @Entity
 public class Dock {
     @Id
     @GeneratedValue
-    private Long shipId;
+    private long id;
+
+    @OneToOne
+    @PrimaryKeyJoinColumn
+    @JsonBackReference
+    private Ship shipId;
 
     private String size;
 
@@ -27,11 +31,19 @@ public class Dock {
     public Dock() {
     }
 
-    public Long getShipId() {
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public Ship getShipId() {
         return shipId;
     }
 
-    public void setShipId(Long shipId) {
+    public void setShipId(Ship shipId) {
         this.shipId = shipId;
     }
 
