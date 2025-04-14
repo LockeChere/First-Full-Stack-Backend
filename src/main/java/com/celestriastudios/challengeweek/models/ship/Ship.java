@@ -1,5 +1,7 @@
-package com.celestriastudios.challengeweek.models;
+package com.celestriastudios.challengeweek.models.ship;
 
+import com.celestriastudios.challengeweek.models.user.CustomUser;
+import com.celestriastudios.challengeweek.models.Dock;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
