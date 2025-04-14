@@ -17,16 +17,16 @@ public class Dock {
 
     private String size;
 
-    private boolean reserved;
+    private boolean isOccupied;
 
-    private double reservedTime;
+    private double occupiedTill;
 
     private boolean maintenance;
 
     public Dock(String size, boolean reserved, double reservedTime, boolean maintenance) {
         this.size = size;
-        this.reserved = reserved;
-        this.reservedTime = reservedTime;
+        this.isOccupied = reserved;
+        this.occupiedTill = reservedTime;
         this.maintenance = maintenance;
     }
 
@@ -58,19 +58,19 @@ public class Dock {
     }
 
     public boolean isReserved() {
-        return reserved;
+        return isOccupied;
     }
 
     public void setReserved(boolean reserved) {
-        this.reserved = reserved;
+        this.isOccupied = reserved;
     }
 
     public double getReservedTime() {
-        return reservedTime;
+        return occupiedTill;
     }
 
     public void setReservedTime(double reservedTime) {
-        this.reservedTime = reservedTime;
+        this.occupiedTill = reservedTime;
     }
 
     public boolean isMaintenance() {
