@@ -24,6 +24,10 @@ public class Reservation {
     @JsonBackReference
     private Dock dock;
 
+    @ManyToOne
+    @JsonBackReference
+    private CustomUser customUser;
+
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
