@@ -1,5 +1,4 @@
 package com.celestriastudios.challengeweek.models;
-
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
