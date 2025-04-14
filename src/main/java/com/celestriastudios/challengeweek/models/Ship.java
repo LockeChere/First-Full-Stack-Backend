@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 
 @Entity
 public class Ship {
+
     @Id
     @GeneratedValue
     private int id;
@@ -18,6 +19,10 @@ public class Ship {
     private ShipType shipType;
     private String imageUrl;
     private boolean carryingDangerous = false;
+
+    @OneToOne
+    @JsonManagedReference
+    private Dock dockId;
 
     public Ship() {
     }

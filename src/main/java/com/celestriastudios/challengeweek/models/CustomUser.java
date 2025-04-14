@@ -1,11 +1,9 @@
 package com.celestriastudios.challengeweek.models;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -35,8 +33,17 @@ public class CustomUser {
         this.ships = ships;
     }
 
+    public CustomUser(String email, String password, boolean isAdmin) {
+        this.email = email;
+        this.password = password;
+        this.isAdmin = isAdmin;
+        this.role = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
+    }
+
     public CustomUser() {
     }
+
+
 
     public long getId() {
         return id;
