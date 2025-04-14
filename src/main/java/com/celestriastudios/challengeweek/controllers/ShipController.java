@@ -1,9 +1,8 @@
 package com.celestriastudios.challengeweek.controllers;
 
 import com.celestriastudios.challengeweek.dao.ShipDAO;
-import com.celestriastudios.challengeweek.models.Ship;
+import com.celestriastudios.challengeweek.models.ship.Ship;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

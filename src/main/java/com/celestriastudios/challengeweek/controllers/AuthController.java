@@ -4,7 +4,7 @@ import com.celestriastudios.challengeweek.config.JWTUtil;
 import com.celestriastudios.challengeweek.dao.UserRepository;
 import com.celestriastudios.challengeweek.dto.AuthenticationDTO;
 import com.celestriastudios.challengeweek.dto.LoginResponse;
-import com.celestriastudios.challengeweek.models.CustomUser;
+import com.celestriastudios.challengeweek.models.user.CustomUser;
 import com.celestriastudios.challengeweek.services.CredentialValidator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

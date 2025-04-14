@@ -1,5 +1,6 @@
-package com.celestriastudios.challengeweek.models;
+package com.celestriastudios.challengeweek.models.user;
 
+import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
