@@ -1,7 +1,7 @@
 package com.celestriastudios.challengeweek.dao;
 
-import com.celestriastudios.challengeweek.models.Ship;
 import org.springframework.stereotype.Component;
+import com.celestriastudios.challengeweek.models.ship.Ship;
 
 import java.util.List;
 
