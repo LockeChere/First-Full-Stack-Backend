@@ -12,16 +12,14 @@ public class Dock {
     @GeneratedValue
     private long id;
 
-//    @OneToOne
-//    @PrimaryKeyJoinColumn
-//    @JsonBackReference
-//    private Ship shipId;
+    @OneToOne
+    @PrimaryKeyJoinColumn
+    @JsonBackReference
+    private Ship shipId;
 
     private String size; //SMALL MEDIUM LARGE
 
     private boolean reserved;
-
-//    private double reservedTime;
 
     private LocalDateTime reservedUntil;
 
@@ -46,13 +44,13 @@ public class Dock {
         this.id = id;
     }
 
-//    public Ship getShipId() {
-//        return shipId;
-//    }
-//
-//    public void setShipId(Ship shipId) {
-//        this.shipId = shipId;
-//    }
+    public Ship getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(Ship shipId) {
+        this.shipId = shipId;
+    }
 
     public String getSize() {
         return size;
@@ -77,14 +75,6 @@ public class Dock {
     public void setReservedUntil(LocalDateTime reservedUntil) {
         this.reservedUntil = reservedUntil;
     }
-
-    //    public double getReservedTime() {
-//        return reservedTime;
-//    }
-//
-//    public void setReservedTime(double reservedTime) {
-//        this.reservedTime = reservedTime;
-//    }
 
     public boolean isMaintenance() {
         return maintenance;
