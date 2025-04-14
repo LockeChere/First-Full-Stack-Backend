@@ -1,0 +1,80 @@
+package com.celestriastudios.challengeweek.models;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+
+@Entity
+public class Ship {
+    @Id
+    @GeneratedValue
+    private int id;
+    @ManyToOne(cascade = CascadeType.MERGE)
+    @JsonBackReference
+    private CustomUser owner;
+    private String size;
+    @ManyToOne(cascade = CascadeType.MERGE)
+    @JsonManagedReference
+    private ShipType shipType;
+    private String imageUrl;
+    private boolean carryingDangerous = false;
+
+    public Ship() {
+    }
+
+    public Ship(CustomUser owner, String size, ShipType shipType, String imageUrl, boolean carryingDangerous) {
+        this.owner = owner;
+        this.size = size;
+        this.shipType = shipType;
+        this.imageUrl = imageUrl;
+        this.carryingDangerous = carryingDangerous;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public CustomUser getOwner() {
+        return owner;
+    }
+
+    public void setOwner(CustomUser owner) {
+        this.owner = owner;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
+    }
+
+    public ShipType getShipType() {
+        return shipType;
+    }
+
+    public void setShipType(ShipType shipType) {
+        this.shipType = shipType;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public boolean isCarryingDangerous() {
+        return carryingDangerous;
+    }
+
+    public void setCarryingDangerous(boolean carryingDangerous) {
+        this.carryingDangerous = carryingDangerous;
+    }
+}

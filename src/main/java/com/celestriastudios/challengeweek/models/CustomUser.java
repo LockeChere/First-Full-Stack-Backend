@@ -1,13 +1,14 @@
 package com.celestriastudios.challengeweek.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 @Entity
 public class CustomUser {
@@ -22,11 +23,16 @@ public class CustomUser {
     private boolean isAdmin;
     private String role;
 
-    public CustomUser(String faction, String email, String password, boolean isAdmin, String role) {
+    @OneToMany(cascade = CascadeType.MERGE)
+    @JsonManagedReference
+    private List<Ship> ships;
+
+    public CustomUser(String faction, String email, String password, boolean isAdmin, String role, List<Ship> ships) {
         this.faction = faction;
         this.email = email;
         this.password = password;
         this.role = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
+        this.ships = ships;
     }
 
     public CustomUser() {
@@ -82,5 +88,13 @@ public class CustomUser {
 
     public Collection<GrantedAuthority> getAuthorities() {
         return Collections.singletonList(new SimpleGrantedAuthority(role));
+    }
+
+    public List<Ship> getShips() {
+        return ships;
+    }
+
+    public void setShips(List<Ship> ships) {
+        this.ships = ships;
     }
 }
