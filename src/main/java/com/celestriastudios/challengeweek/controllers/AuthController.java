@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@CrossOrigin(origins = "http://s1146363.student.inf-hsleiden.nl:16363")
 @RequestMapping("/auth")
 public class AuthController {
 
