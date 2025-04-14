@@ -1,8 +1,7 @@
 package com.celestriastudios.challengeweek.dao;
 
-import com.celestriastudios.challengeweek.models.Faction;
+import com.celestriastudios.challengeweek.models.user.Faction;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 
 @Component
