@@ -1,7 +1,7 @@
 package com.celestriastudios.challengeweek.services;
 
-import com.CelestriaStudios.koreaansewebshop.models.user.CustomUser;
-import com.CelestriaStudios.koreaansewebshop.dao.UserRepository;
+import com.celestriastudios.challengeweek.dao.UserRepository;
+import com.celestriastudios.challengeweek.models.CustomUser;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

@@ -1,6 +1,5 @@
 package com.celestriastudios.challengeweek.config;
 
-import com.CelestriaStudios.koreaansewebshop.services.UserService;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import jakarta.servlet.FilterChain;
