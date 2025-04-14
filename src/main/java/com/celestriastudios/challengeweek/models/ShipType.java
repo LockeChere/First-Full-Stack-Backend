@@ -23,9 +23,8 @@ public class ShipType {
     public ShipType() {
     }
 
-    public ShipType(String type, List<Ship> ships) {
+    public ShipType(String type) {
         this.type = type;
-        this.ships = ships;
     }
 
     public String getType() {

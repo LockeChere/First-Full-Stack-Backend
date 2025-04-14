@@ -22,8 +22,7 @@ public class Ship {
     public Ship() {
     }
 
-    public Ship(CustomUser owner, String size, ShipType shipType, String imageUrl, boolean carryingDangerous) {
-        this.owner = owner;
+    public Ship(String size, ShipType shipType, String imageUrl, boolean carryingDangerous) {
         this.size = size;
         this.shipType = shipType;
         this.imageUrl = imageUrl;
