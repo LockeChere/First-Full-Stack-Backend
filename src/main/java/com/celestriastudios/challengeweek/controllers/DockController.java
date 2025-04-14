@@ -1,6 +1,5 @@
 package com.celestriastudios.challengeweek.controllers;
 
-
 import com.celestriastudios.challengeweek.dao.DockDAO;
 import com.celestriastudios.challengeweek.models.Dock;
 import org.springframework.http.ResponseEntity;
@@ -11,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping
+@RequestMapping("/docks")
 public class DockController {
     private DockDAO dockDAO;
 
