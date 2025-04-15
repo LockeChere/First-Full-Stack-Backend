@@ -69,8 +69,11 @@ public class Seeder {
         Dock dock6 = new Dock("LARGE", true, null, false);
         Dock dock7 = new Dock("SMALL", false, null, true);   // niet beschikbaar, in onderhoud
         Dock dock8 = new Dock("MEDIUM", false, null, false); // leeg, niet gereserveerd
+        Dock dock9 = new Dock("MEDIUM", false, null, false);
+        Dock dock10 = new Dock("MEDIUM", false, null, false);
+        Dock dock11 = new Dock("MEDIUM", false, null, false);
 
-        dockRepository.saveAll(List.of(dock1, dock2, dock3, dock4, dock5, dock6, dock7, dock8));
+        dockRepository.saveAll(List.of(dock1, dock2, dock3, dock4, dock5, dock6, dock7, dock8, dock9, dock10, dock11));
 
         // Schepen koppelen aan users
         Ship ship1 = new Ship(user1, "SMALL", normalType, "img1.png", false, null);
