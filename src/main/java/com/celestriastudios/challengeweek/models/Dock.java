@@ -2,6 +2,7 @@ package com.celestriastudios.challengeweek.models;
 
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -11,11 +12,6 @@ public class Dock {
     @GeneratedValue
     private long id;
 
-    @OneToOne
-    @PrimaryKeyJoinColumn
-    @JsonBackReference
-    private Ship shipId;
-
     private String size; //SMALL MEDIUM LARGE
 
     private boolean reserved;
@@ -24,8 +20,18 @@ public class Dock {
 
     private boolean maintenance;
 
-//    private int freeSpaces;
+    @OneToOne
+    @JoinColumn(name = "ship_id", referencedColumnName = "id", nullable = true)
+    @JsonManagedReference
+    private Ship ship;
 
+    public Dock(String size, boolean reserved, LocalDateTime reservedUntil, boolean maintenance, Ship ship) {
+        this.size = size;
+        this.reserved = reserved;
+        this.reservedUntil = reservedUntil;
+        this.maintenance = maintenance;
+        this.ship = ship;
+    }
 
     public Dock(String size, boolean reserved, LocalDateTime reservedUntil, boolean maintenance) {
         this.size = size;
@@ -37,6 +43,7 @@ public class Dock {
     public Dock() {
     }
 
+
     public long getId() {
         return id;
     }
@@ -45,20 +52,20 @@ public class Dock {
         this.id = id;
     }
 
-    public Ship getShipId() {
-        return shipId;
-    }
-
-    public void setShipId(Ship shipId) {
-        this.shipId = shipId;
-    }
-
     public String getSize() {
         return size;
     }
 
     public void setSize(String size) {
         this.size = size;
+    }
+
+    public Ship getShip() {
+        return ship;
+    }
+
+    public void setShip(Ship ship) {
+        this.ship = ship;
     }
 
     public boolean isReserved() {

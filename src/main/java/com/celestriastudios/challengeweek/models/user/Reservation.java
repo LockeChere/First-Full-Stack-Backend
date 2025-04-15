@@ -41,6 +41,15 @@ public class Reservation {
         this.createdAt = createdAt;
     }
 
+    public Reservation(Ship ship, Dock dock, CustomUser customUser, LocalDateTime startTime, LocalDateTime endTime, LocalDateTime createdAt) {
+        this.ship = ship;
+        this.dock = dock;
+        this.customUser = customUser;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.createdAt = createdAt;
+    }
+
     public Reservation() {
     }
 
@@ -51,6 +60,7 @@ public class Reservation {
     public void setId(long id) {
         this.id = id;
     }
+
 
     public Ship getShip() {
         return ship;
