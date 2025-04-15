@@ -15,7 +15,7 @@ public class Ship {
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
-    private CustomUser owner;
+    private CustomUser customUser;
 
     private String size;
 
@@ -33,16 +33,16 @@ public class Ship {
     public Ship() {
     }
 
-    public Ship(CustomUser owner, String size, ShipType shipType, String imageUrl, boolean carryingDangerous) {
-        this.owner = owner;
+    public Ship(CustomUser customUser, String size, ShipType shipType, String imageUrl, boolean carryingDangerous) {
+        this.customUser = customUser;
         this.size = size;
         this.shipType = shipType;
         this.imageUrl = imageUrl;
         this.carryingDangerous = carryingDangerous;
     }
 
-    public Ship(CustomUser owner, String size, ShipType shipType, String imageUrl, boolean carryingDangerous, Dock dock) {
-        this.owner = owner;
+    public Ship(CustomUser customUser, String size, ShipType shipType, String imageUrl, boolean carryingDangerous, Dock dock) {
+        this.customUser = customUser;
         this.size = size;
         this.shipType = shipType;
         this.imageUrl = imageUrl;
@@ -65,12 +65,12 @@ public class Ship {
         this.id = id;
     }
 
-    public CustomUser getOwner() {
-        return owner;
+    public CustomUser getCustomUser() {
+        return customUser;
     }
 
-    public void setOwner(CustomUser owner) {
-        this.owner = owner;
+    public void setCustomUser(CustomUser owner) {
+        this.customUser = owner;
     }
 
     public String getSize() {

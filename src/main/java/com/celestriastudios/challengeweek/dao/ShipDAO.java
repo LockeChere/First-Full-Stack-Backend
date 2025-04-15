@@ -40,7 +40,7 @@ public class ShipDAO {
                 shipDTO.size,
                 shipDTO.carryingDangerous
         );
-        createdShip.setOwner(user);
+        createdShip.setCustomUser(user);
         shipRepository.save(createdShip);
     }
 }

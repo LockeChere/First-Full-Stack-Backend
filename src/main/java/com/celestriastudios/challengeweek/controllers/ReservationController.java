@@ -22,7 +22,6 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
 
-
     //DIT IS ALLEEN VOOR TESTEN --> Later voor alleen admin
     @GetMapping
     public ResponseEntity<List<Reservation>> getAllReservations() {
