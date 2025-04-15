@@ -38,15 +38,36 @@ public class DockDAO {
         return dock.get();
     }
 
-    public Dock releaseDock(Dock dock) {
-        Optional<Dock> dockOptional = dockRepository.findById(dock.getId());
+    public boolean releaseDock(Long dockId) {
+        Optional<Dock> dockOptional = dockRepository.findById(dockId);
+
         if (dockOptional.isPresent()) {
-            Dock releaseDock = dockOptional.get();
-            releaseDock.isReserved();
-            this.dockRepository.save(releaseDock);
+            Dock dock = dockOptional.get();
+
+            // Als het dock gereserveerd is, zoek dan de reservering
+            if (dock.isReserved()) {
+                // Zoek de reservering van het dock
+                Reservation reservation = reservationRepository.findByDockId(dockId);
+
+                if (reservation != null) {
+                    // Zorg ervoor dat de reservering wordt verwijderd (dit kan afhankelijk van je regels)
+                    reservationRepository.delete(reservation);
+                    System.out.println("Reservering voor dock " + dockId + " is verwijderd.");
+                }
+
+                // Maak het dock weer beschikbaar
+                dock.setIsReserved(false); // of dock.setReservedUntil(null);
+                dockRepository.save(dock);
+                System.out.println("Dock " + dockId + " is nu vrij.");
+                return true;
+            } else {
+                System.out.println("Dock " + dockId + " was al niet gereserveerd.");
+                return false;
+            }
         }
-        return dock;
+        return false; // Als dock niet gevonden is
     }
+
 
     public Dock getDockWithReservation(Long id) {
         System.out.println("🔍 Dock ophalen met id: " + id);
