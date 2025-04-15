@@ -3,7 +3,6 @@ package com.celestriastudios.challengeweek.models;
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,6 +23,8 @@ public class Dock {
     private LocalDateTime reservedUntil;
 
     private boolean maintenance;
+
+//    private int freeSpaces;
 
 
     public Dock(String size, boolean reserved, LocalDateTime reservedUntil, boolean maintenance) {

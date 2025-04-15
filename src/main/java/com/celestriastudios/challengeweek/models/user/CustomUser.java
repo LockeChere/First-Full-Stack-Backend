@@ -1,6 +1,5 @@
 package com.celestriastudios.challengeweek.models.user;
 
-import com.celestriastudios.challengeweek.models.Faction;
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
@@ -17,8 +16,9 @@ public class CustomUser {
     @GeneratedValue
     private long id;
 
-    @OneToOne
+    @ManyToOne
     @JsonManagedReference
+    @JoinColumn(name = "faction_id")
     private Faction faction;
 
     private String email;
@@ -30,11 +30,12 @@ public class CustomUser {
     @JsonManagedReference
     private List<Ship> ships;
 
-    public CustomUser(String email, String password, boolean isAdmin, String role, List<Ship> ships) {
+    public CustomUser(String email, String password, boolean isAdmin, String role, List<Ship> ships, Faction faction) {
         this.email = email;
         this.password = password;
         this.role = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
         this.ships = ships;
+        this.faction = faction;
     }
 
     public CustomUser(String email, String password, boolean isAdmin) {

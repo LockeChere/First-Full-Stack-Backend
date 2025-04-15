@@ -17,7 +17,13 @@ public class ReservationService {
     }
 
     public List<Reservation> getOrdersByEmail(String email) {
-        return reservationRepository.findByCustomUserEmailOrderByOrderDate(email);
+        return reservationRepository.findByCustomUserEmail(email);
+    }
+
+    public boolean isReservationOwner(Long reservationId, String userEmail) {
+        return reservationRepository.findById(reservationId)
+                .map(reservation -> reservation.getCustomUser().getEmail().equals(userEmail))
+                .orElse(false);
     }
 
 }

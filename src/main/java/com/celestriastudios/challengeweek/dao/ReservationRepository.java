@@ -10,5 +10,5 @@ import java.util.List;
 @Repository
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
     List<Reservation> findByCustomUserId(Long userId);
-    List<Reservation> findByCustomUserEmailOrderByOrderDate(String email);
+    List<Reservation> findByCustomUserEmail(String email);
 }
