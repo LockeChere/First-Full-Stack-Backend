@@ -49,6 +49,21 @@ public class ReservationDAO {
         Dock dock = dockRepository.findById(reservationDTO.getDockId())
                 .orElseThrow(() -> new RuntimeException("Dock not found"));
 
+        boolean isDockReserved = dock.isReserved();
+
+        if (isDockReserved) {
+            if (ship.isMilitary()) {
+                // Militaire override: verwijder bestaande reservering
+                Reservation existing = reservationRepository.findByDockId(dock.getId());
+                if (existing != null) {
+                    reservationRepository.delete(existing);
+                    System.out.println("🚨 Militaire override: bestaande reservering verwijderd van dock " + dock.getId());
+                }
+            } else {
+                throw new RuntimeException("Dock is already reserved.");
+            }
+        }
+
         Reservation reservation = new Reservation();
         reservation.setShip(ship);
         reservation.setDock(dock);

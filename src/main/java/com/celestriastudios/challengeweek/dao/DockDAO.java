@@ -74,13 +74,13 @@ public class DockDAO {
                 Ship ship = reservation.getShip();
                 CustomUser customer = reservation.getCustomUser();
                 if (customer != null) {
-                    System.out.println("👤 Gereserveerd door klant: " + customer.getId());
+                    System.out.println("Reserved by customer " + customer.getId());
                 }
                 if (ship != null) {
-                    System.out.println("🚢 Schip ID: " + ship.getId());
+                    System.out.println("Ship ID: " + ship.getId());
                 }
             } else {
-                System.out.println("ℹ️ Geen reserving gevonden voor dock " + id);
+                System.out.println("No reservation found with the ID " + id);
             }
             return existingDock;
         }
@@ -107,7 +107,7 @@ public class DockDAO {
             Dock dock = dockOptional.get();
 
             if (dock.isMaintenance()) {
-                System.out.println("Dock " + dockId + " is al in onderhoud.");
+                System.out.println("Dock " + dockId + " is already in maintenance.");
                 return false;
             }
             dock.setMaintenance(true);
@@ -115,16 +115,56 @@ public class DockDAO {
                 Reservation reservation = reservationRepository.findByDockId(dockId);
                 if (reservation != null) {
                     reservationRepository.delete(reservation);
-                    System.out.println("Reservering voor dock " + dockId + " is verwijderd vanwege onderhoud.");
+                    System.out.println("Reservation for dock " + dockId + " has been removed for maintenance.");
                 }
             }
             dockRepository.save(dock);
-//            System.out.println("Dock " + dockId + " is succesvol in onderhoud gezet.");
+//            System.out.println("Dock " + dockId + " has successfully been put on maintenance.");
             return true;
         }
         return false;
     }
 
+    public boolean canParkWithDangerousGoods(Long dockId) {
+        Optional<Dock> dockOpt = dockRepository.findById(dockId);
+        if (dockOpt.isEmpty()) return false;
+
+        long leftDockId = dockId - 1;
+        long rightDockId = dockId + 1;
+
+        Optional<Dock> leftDockOpt = dockRepository.findById(leftDockId);
+        Optional<Dock> rightDockOpt = dockRepository.findById(rightDockId);
+
+        boolean leftReserved = leftDockOpt.isPresent() && leftDockOpt.get().isReserved();
+        boolean rightReserved = rightDockOpt.isPresent() && rightDockOpt.get().isReserved();
+
+        return !leftReserved && !rightReserved;
+    }
+
+    public boolean canParkNormalShip(Long dockId) {
+        Optional<Dock> dockOpt = dockRepository.findById(dockId);
+        if (dockOpt.isEmpty()) return false;
+
+        long leftDockId = dockId - 1;
+        long rightDockId = dockId + 1;
+
+        Optional<Dock> leftDockOpt = dockRepository.findById(leftDockId);
+        if (leftDockOpt.isPresent()) {
+            Ship leftShip = leftDockOpt.get().getShip();
+            if (leftShip != null && leftShip.isCarryingDangerous()) {
+                return false;
+            }
+        }
+
+        Optional<Dock> rightDockOpt = dockRepository.findById(rightDockId);
+        if (rightDockOpt.isPresent()) {
+            Ship rightShip = rightDockOpt.get().getShip();
+            if (rightShip != null && rightShip.isCarryingDangerous()) {
+                return false;
+            }
+        }
+        return true;
+    }
 
 
 }
