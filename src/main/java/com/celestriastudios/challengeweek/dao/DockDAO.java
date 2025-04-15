@@ -43,29 +43,23 @@ public class DockDAO {
 
         if (dockOptional.isPresent()) {
             Dock dock = dockOptional.get();
-
-            // Als het dock gereserveerd is, zoek dan de reservering
             if (dock.isReserved()) {
-                // Zoek de reservering van het dock
                 Reservation reservation = reservationRepository.findByDockId(dockId);
-
                 if (reservation != null) {
-                    // Zorg ervoor dat de reservering wordt verwijderd (dit kan afhankelijk van je regels)
                     reservationRepository.delete(reservation);
-                    System.out.println("Reservering voor dock " + dockId + " is verwijderd.");
+//                    System.out.println("Reservering voor dock " + dockId + " is verwijderd.");
                 }
 
-                // Maak het dock weer beschikbaar
-                dock.setIsReserved(false); // of dock.setReservedUntil(null);
+                dock.setIsReserved(false);
                 dockRepository.save(dock);
-                System.out.println("Dock " + dockId + " is nu vrij.");
+//                System.out.println("Dock " + dockId + " is nu vrij.");
                 return true;
             } else {
-                System.out.println("Dock " + dockId + " was al niet gereserveerd.");
+//                System.out.println("Dock " + dockId + " was al niet gereserveerd.");
                 return false;
             }
         }
-        return false; // Als dock niet gevonden is
+        return false;
     }
 
 
@@ -86,7 +80,7 @@ public class DockDAO {
                     System.out.println("🚢 Schip ID: " + ship.getId());
                 }
             } else {
-                System.out.println("ℹ️ Geen reservatie gevonden voor dock " + id);
+                System.out.println("ℹ️ Geen reserving gevonden voor dock " + id);
             }
             return existingDock;
         }
@@ -104,9 +98,33 @@ public class DockDAO {
                 dock.setShip(ship);
             }
         }
-
         return docks;
     }
+
+    public boolean setDockToMaintenance(Long dockId) {
+        Optional<Dock> dockOptional = dockRepository.findById(dockId);
+        if (dockOptional.isPresent()) {
+            Dock dock = dockOptional.get();
+
+            if (dock.isMaintenance()) {
+                System.out.println("Dock " + dockId + " is al in onderhoud.");
+                return false;
+            }
+            dock.setMaintenance(true);
+            if (dock.isReserved()) {
+                Reservation reservation = reservationRepository.findByDockId(dockId);
+                if (reservation != null) {
+                    reservationRepository.delete(reservation);
+                    System.out.println("Reservering voor dock " + dockId + " is verwijderd vanwege onderhoud.");
+                }
+            }
+            dockRepository.save(dock);
+//            System.out.println("Dock " + dockId + " is succesvol in onderhoud gezet.");
+            return true;
+        }
+        return false;
+    }
+
 
 
 }

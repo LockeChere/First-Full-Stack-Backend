@@ -38,7 +38,8 @@ public class DockController {
             return ResponseEntity.ok(docks);
         }
     }
-    @PreAuthorize("hasAuthority('ADMIN')")
+//    @PreAuthorize("hasAuthority('ADMIN')")
+    //DAN STAAT HET ER ALVAST
     @DeleteMapping("/dockinformation")
     public ResponseEntity<String> releaseDock(@RequestParam Long id) {
         System.out.println("📡 /dockinformation releaseDock endpoint wordt benaderd");
@@ -49,6 +50,19 @@ public class DockController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Dock met id " + id + " niet gevonden of was al vrij.");
         }
     }
+
+//    @PreAuthorize("hasAuthority('ADMIN')")
+    //DAN STAAT HET ER ALVAST
+    @PutMapping("/dockinformation/maintenance")
+    public ResponseEntity<String> setDockToMaintenance(@RequestParam Long id) {
+        boolean success = dockDAO.setDockToMaintenance(id);
+        if (success) {
+            return ResponseEntity.ok("Dock " + id + " is succesvol in onderhoud gezet.");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Dock met id " + id + " niet gevonden of is al in onderhoud.");
+        }
+    }
+
 
 
 
