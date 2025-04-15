@@ -2,6 +2,7 @@ package com.celestriastudios.challengeweek.services;
 
 import com.celestriastudios.challengeweek.dao.UserRepository;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -28,4 +29,18 @@ public class UserService implements UserDetailsService {
         System.out.println("User roles: " + role);
         return new User(email, customUser.getPassword(), customUser.getAuthorities());
     }
+
+
+    public CustomUser getCurrentUser() {
+        UserDetails currentUser = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String email = currentUser.getUsername();
+
+        CustomUser user = this.userRepository.findByEmail(email);
+        if (user == null) {
+            System.out.println("❌ Geen gebruiker gevonden met email: " + email);
+            throw new RuntimeException("User not found");
+        }
+        return user;
+    }
+
 }

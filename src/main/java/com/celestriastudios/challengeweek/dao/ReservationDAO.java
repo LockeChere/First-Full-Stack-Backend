@@ -5,6 +5,7 @@ import com.celestriastudios.challengeweek.models.Dock;
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
 import com.celestriastudios.challengeweek.models.user.Reservation;
+import com.celestriastudios.challengeweek.services.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 import java.util.List;
@@ -14,15 +15,16 @@ public class ReservationDAO {
 
     private ReservationDTO reservationDTO;
     private ReservationRepository reservationRepository;
-    private UserRepository userRepository;
     private ShipRepository shipRepository;
     private DockRepository dockRepository;
+    private UserService userService;
 
-    public ReservationDAO(ReservationRepository reservationRepository, UserRepository userRepository, ShipRepository shipRepository, DockRepository dockRepository) {
+
+    public ReservationDAO(ReservationRepository reservationRepository, ShipRepository shipRepository, DockRepository dockRepository, UserService userService) {
         this.reservationRepository = reservationRepository;
-        this.userRepository = userRepository;
         this.shipRepository = shipRepository;
         this.dockRepository = dockRepository;
+        this.userService = userService;
     }
 
     public List<Reservation> getAllReservations() {
@@ -39,10 +41,8 @@ public class ReservationDAO {
         return reservationRepository.findByCustomUserId(userId);
     }
 
-    public Reservation createReservation(Long userId, ReservationDTO reservationDTO) {
-        CustomUser user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
+    public Reservation createReservation(ReservationDTO reservationDTO) {
+        CustomUser user = userService.getCurrentUser();
         Ship ship = shipRepository.findById(reservationDTO.getShipId())
                 .orElseThrow(() -> new RuntimeException("Ship not found"));
 

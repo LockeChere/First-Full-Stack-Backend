@@ -1,33 +1,20 @@
 package com.celestriastudios.challengeweek.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import java.time.LocalDateTime;
 
 public class ReservationDTO {
-    private Long shipId;
-    private Long dockId;
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
+    public long shipId;
+    public long dockId;
+    public LocalDateTime startTime;
+    public LocalDateTime endTime;
 
+    @JsonAlias("user_id")
+    public long userId;
 
     public ReservationDTO(LocalDateTime startTime, LocalDateTime endTime) {
         this.startTime = startTime;
         this.endTime = endTime;
-    }
-
-    public Long getShipId() {
-        return shipId;
-    }
-
-    public void setShipId(Long shipId) {
-        this.shipId = shipId;
-    }
-
-    public Long getDockId() {
-        return dockId;
-    }
-
-    public void setDockId(Long dockId) {
-        this.dockId = dockId;
     }
 
     public LocalDateTime getStartTime() {
@@ -44,5 +31,29 @@ public class ReservationDTO {
 
     public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
+    }
+
+    public long getUserId() {
+        return userId;
+    }
+
+    public long getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(long shipId) {
+        this.shipId = shipId;
+    }
+
+    public long getDockId() {
+        return dockId;
+    }
+
+    public void setDockId(long dockId) {
+        this.dockId = dockId;
+    }
+
+    public void setUserId(long userId) {
+        this.userId = userId;
     }
 }
