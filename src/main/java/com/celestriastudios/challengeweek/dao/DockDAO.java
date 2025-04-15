@@ -1,6 +1,9 @@
 package com.celestriastudios.challengeweek.dao;
 
 import com.celestriastudios.challengeweek.models.Dock;
+import com.celestriastudios.challengeweek.models.ship.Ship;
+import com.celestriastudios.challengeweek.models.user.CustomUser;
+import com.celestriastudios.challengeweek.models.user.Reservation;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -9,9 +12,11 @@ import java.util.Optional;
 @Component
 public class DockDAO {
     private DockRepository dockRepository;
+    private ReservationRepository reservationRepository;
 
-    public DockDAO(DockRepository dockRepository) {
+    public DockDAO(DockRepository dockRepository, ReservationRepository reservationRepository) {
         this.dockRepository = dockRepository;
+        this.reservationRepository = reservationRepository;
     }
 
     public List<Dock> getAllDocks() {
@@ -42,5 +47,45 @@ public class DockDAO {
         }
         return dock;
     }
+
+    public Dock getDockWithReservation(Long id) {
+        System.out.println("🔍 Dock ophalen met id: " + id);
+
+        Optional<Dock> dock = dockRepository.findById(id);
+        if (dock.isPresent()) {
+            Dock existingDock = dock.get();
+            Reservation reservation = reservationRepository.findByDockId(id);
+            if (reservation != null) {
+                Ship ship = reservation.getShip();
+                CustomUser customer = reservation.getCustomUser();
+                if (customer != null) {
+                    System.out.println("👤 Gereserveerd door klant: " + customer.getId());
+                }
+                if (ship != null) {
+                    System.out.println("🚢 Schip ID: " + ship.getId());
+                }
+            } else {
+                System.out.println("ℹ️ Geen reservatie gevonden voor dock " + id);
+            }
+            return existingDock;
+        }
+        return null;
+    }
+
+    public List<Dock> getAllDocksWithReservations() {
+        List<Dock> docks = dockRepository.findAll();
+
+        for (Dock dock : docks) {
+            Reservation reservation = reservationRepository.findByDockId(dock.getId());
+            if (reservation != null) {
+                Ship ship = reservation.getShip();
+                CustomUser user = reservation.getCustomUser();
+                dock.setShip(ship);
+            }
+        }
+
+        return docks;
+    }
+
 
 }
