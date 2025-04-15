@@ -9,7 +9,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
@@ -31,7 +30,6 @@ public class ReservationController {
         return ResponseEntity.ok(reservations);
     }
 
-    //get reservations for user specifically
     @GetMapping("/myReservation")
     public List<Reservation> getReservationsForLoggedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

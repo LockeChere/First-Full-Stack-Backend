@@ -25,6 +25,11 @@ public class ShipDAO {
         return ships;
     }
 
+    public List<Ship> getMyShips() {
+        CustomUser currentUser = userService.getCurrentUser();
+        return shipRepository.findByCustomUser(currentUser);
+    }
+
     public void createShip(ShipDTO shipDTO) {
         CustomUser user = userService.getCurrentUser();
         ShipType shipType = shipTypeRepository.findById(shipDTO.shipTypeId)
@@ -35,6 +40,7 @@ public class ShipDAO {
                 shipDTO.size,
                 shipDTO.carryingDangerous
         );
+        createdShip.setOwner(user);
         shipRepository.save(createdShip);
     }
 }
