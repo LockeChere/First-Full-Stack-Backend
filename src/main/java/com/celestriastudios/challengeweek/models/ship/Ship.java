@@ -11,7 +11,8 @@ public class Ship {
 
     @Id
     @GeneratedValue
-    private int id;
+    private long id;
+
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
     private CustomUser owner;
@@ -53,11 +54,11 @@ public class Ship {
         this.carryingDangerous = carryingDangerous;
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
