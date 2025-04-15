@@ -26,6 +26,8 @@ public class Ship {
     private String imageUrl;
     private boolean carryingDangerous = false;
 
+    private boolean isMilitary = false;
+
     @OneToOne(mappedBy = "ship", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
     @JsonBackReference
     private Dock dock;
@@ -103,5 +105,13 @@ public class Ship {
 
     public void setCarryingDangerous(boolean carryingDangerous) {
         this.carryingDangerous = carryingDangerous;
+    }
+
+    public boolean isMilitary() {
+        return isMilitary;
+    }
+
+    public void setMilitary(boolean military) {
+        isMilitary = military;
     }
 }

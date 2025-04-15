@@ -26,20 +26,15 @@ public class DockController {
 
     @GetMapping("/dockinformation")
     public ResponseEntity<?> getDockInformation(@RequestParam(required = false) Long id) {
-        System.out.println("📡 /dockinformation endpoint wordt benaderd");
 
         if (id != null) {
-            System.out.println("🚀 Endpoint /dockinformation aangeroepen met id: " + id);
             Dock dock = dockDAO.getDockWithReservation(id);
             if (dock != null) {
-                System.out.println("✅ Dock gevonden met id: " + dock.getId());
                 return ResponseEntity.ok(dock);
             } else {
-                System.out.println("❌ Geen dock gevonden met id: " + id);
                 return ResponseEntity.notFound().build();
             }
         } else {
-            System.out.println("📋 Geen id meegegeven, alle docks worden opgehaald.");
             List<Dock> docks = dockDAO.getAllDocksWithReservations();
             return ResponseEntity.ok(docks);
         }
@@ -47,29 +42,49 @@ public class DockController {
 
     @DeleteMapping("/dockinformation")
     public ResponseEntity<String> releaseDock(@RequestParam Long id) {
-        System.out.println("📡 /dockinformation releaseDock endpoint wordt benaderd");
-
         boolean success = dockDAO.releaseDock(id);
 
         if (success) {
-            return ResponseEntity.ok("Dock " + id + " is succesvol vrijgemaakt.");
+            return ResponseEntity.ok("Dock " + id + " is succesfully released.");
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Dock met id " + id + " niet gevonden of was al vrij.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Dock with the " + id + " is not found or was already free.");
         }
     }
 
     @PutMapping("/dockinformation/maintenance")
     public ResponseEntity<String> setDockToMaintenance(@RequestParam Long id) {
-        System.out.println("📡 /dockinformation/maintenance endpoint wordt benaderd");
-
         boolean success = dockDAO.setDockToMaintenance(id);
 
         if (success) {
-            return ResponseEntity.ok("Dock " + id + " is succesvol in onderhoud gezet.");
+            return ResponseEntity.ok("Dock " + id + " has been successfully put on maintenance.");
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Dock met id " + id + " niet gevonden of is al in onderhoud.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Dock with the " + id + " not found or is already on maintenance.");
         }
     }
+
+    @PatchMapping("/dockinformation/canpark")
+    public ResponseEntity<String> canShipParkWithDangerousGoods(@RequestParam Long dockId) {
+
+        boolean canPark = dockDAO.canParkWithDangerousGoods(dockId);
+
+        if (canPark) {
+            return ResponseEntity.ok("Ship with dangerous goods can park at dock " + dockId + ".");
+        } else {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Cannot park due to reserved adjacent docks.");
+        }
+    }
+
+    @GetMapping("/dockinformation/canparknormal")
+    public ResponseEntity<String> canNormalShipPark(@RequestParam Long dockId) {
+        boolean canPark = dockDAO.canParkNormalShip(dockId);
+        if (canPark) {
+            return ResponseEntity.ok("Normal ship can park at dock " + dockId + ".");
+        } else {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Cannot park next to dangerous goods.");
+        }
+    }
+
+
 
 
 
