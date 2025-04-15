@@ -22,9 +22,9 @@ public class Ship {
     private String imageUrl;
     private boolean carryingDangerous = false;
 
-    @OneToOne
-    @JsonManagedReference
-    private Dock dockId;
+    @OneToOne(mappedBy = "ship", fetch = FetchType.LAZY)
+    @JsonBackReference
+    private Dock dock;
 
     public Ship() {
     }
@@ -35,6 +35,15 @@ public class Ship {
         this.shipType = shipType;
         this.imageUrl = imageUrl;
         this.carryingDangerous = carryingDangerous;
+    }
+
+    public Ship(CustomUser owner, String size, ShipType shipType, String imageUrl, boolean carryingDangerous, Dock dock) {
+        this.owner = owner;
+        this.size = size;
+        this.shipType = shipType;
+        this.imageUrl = imageUrl;
+        this.carryingDangerous = carryingDangerous;
+        this.dock = dock;
     }
 
     public int getId() {

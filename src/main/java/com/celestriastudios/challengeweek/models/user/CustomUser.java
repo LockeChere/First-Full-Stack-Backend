@@ -30,6 +30,10 @@ public class CustomUser {
     @JsonManagedReference
     private List<Ship> ships;
 
+    @OneToMany(mappedBy = "customUser", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Reservation> reservations;
+
     public CustomUser(String email, String password, boolean isAdmin, String role, List<Ship> ships, Faction faction) {
         this.email = email;
         this.password = password;
@@ -96,6 +100,14 @@ public class CustomUser {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public List<Reservation> getReservations() {
+        return reservations;
+    }
+
+    public void setReservations(List<Reservation> reservations) {
+        this.reservations = reservations;
     }
 
     public Collection<GrantedAuthority> getAuthorities() {
