@@ -57,7 +57,7 @@ public class DockController {
         }
     }
 
-    @PatchMapping("/dockinformation/maintenance")
+    @PutMapping("/dockinformation/maintenance")
     public ResponseEntity<String> setDockToMaintenance(@RequestParam Long id) {
         System.out.println("📡 /dockinformation/maintenance endpoint wordt benaderd");
 
