@@ -3,7 +3,7 @@ package com.celestriastudios.challengeweek.dto;
 import java.time.LocalDateTime;
 
 public class ReservationDTO {
-    private Integer shipId;
+    private Long shipId;
     private Long dockId;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
@@ -14,11 +14,11 @@ public class ReservationDTO {
         this.endTime = endTime;
     }
 
-    public Integer getShipId() {
+    public Long getShipId() {
         return shipId;
     }
 
-    public void setShipId(Integer shipId) {
+    public void setShipId(Long shipId) {
         this.shipId = shipId;
     }
 

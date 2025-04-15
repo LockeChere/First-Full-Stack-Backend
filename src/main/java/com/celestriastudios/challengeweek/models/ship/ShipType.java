@@ -11,7 +11,7 @@ import java.util.List;
 public class ShipType {
     @Id
     @GeneratedValue
-    private int id;
+    private long id;
 
     private String type;
 
@@ -24,6 +24,14 @@ public class ShipType {
 
     public ShipType(String type) {
         this.type = type;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public String getType() {
