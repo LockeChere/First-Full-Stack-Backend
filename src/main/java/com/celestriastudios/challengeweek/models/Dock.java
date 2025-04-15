@@ -1,47 +1,46 @@
 package com.celestriastudios.challengeweek.models;
 
 import com.celestriastudios.challengeweek.models.ship.Ship;
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-public class Dock {
-    @Id
-    @GeneratedValue
-    private long id;
+    @Entity
+    public class Dock {
+        @Id
+        @GeneratedValue
+        private long id;
 
-    private String size; //SMALL MEDIUM LARGE
+        private String size; //SMALL MEDIUM LARGE
 
-    private boolean reserved;
+        private boolean isReserved;
 
-    private LocalDateTime reservedUntil;
+        private LocalDateTime reservedUntil;
 
-    private boolean maintenance;
+        private boolean maintenance;
 
-    @OneToOne
-    @JoinColumn(name = "ship_id", referencedColumnName = "id", nullable = true)
-    @JsonManagedReference
-    private Ship ship;
+        @OneToOne(cascade = CascadeType.ALL)
+        @JoinColumn(name = "ship_id", referencedColumnName = "id", nullable = true)
+        @JsonManagedReference
+        private Ship ship;
 
-    public Dock(String size, boolean reserved, LocalDateTime reservedUntil, boolean maintenance, Ship ship) {
-        this.size = size;
-        this.reserved = reserved;
-        this.reservedUntil = reservedUntil;
-        this.maintenance = maintenance;
-        this.ship = ship;
-    }
+        public Dock(String size, boolean isReserved, LocalDateTime reservedUntil, boolean maintenance, Ship ship) {
+            this.size = size;
+            this.isReserved = isReserved;
+            this.reservedUntil = reservedUntil;
+            this.maintenance = maintenance;
+            this.ship = ship;
+        }
 
-    public Dock(String size, boolean reserved, LocalDateTime reservedUntil, boolean maintenance) {
-        this.size = size;
-        this.reserved = reserved;
-        this.reservedUntil = reservedUntil;
-        this.maintenance = maintenance;
-    }
+        public Dock(String size, boolean isReserved, LocalDateTime reservedUntil, boolean maintenance) {
+            this.size = size;
+            this.isReserved = isReserved;
+            this.reservedUntil = reservedUntil;
+            this.maintenance = maintenance;
+        }
 
-    public Dock() {
-    }
+        public Dock() {
+        }
 
 
     public long getId() {
@@ -69,11 +68,11 @@ public class Dock {
     }
 
     public boolean isReserved() {
-        return reserved;
+        return reservedUntil != null && reservedUntil.isAfter(LocalDateTime.now());
     }
 
-    public void setReserved(boolean reserved) {
-        this.reserved = reserved;
+    public void setIsReserved(boolean reserved) {
+        this.isReserved = reserved;
     }
 
     public LocalDateTime getReservedUntil() {
@@ -91,4 +90,5 @@ public class Dock {
     public void setMaintenance(boolean maintenance) {
         this.maintenance = maintenance;
     }
+
 }

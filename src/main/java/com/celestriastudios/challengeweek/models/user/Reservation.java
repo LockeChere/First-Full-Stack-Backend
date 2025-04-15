@@ -32,13 +32,6 @@ public class Reservation {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    public Reservation(Ship ship, Dock dock, LocalDateTime startTime, LocalDateTime endTime, LocalDateTime createdAt) {
-        this.ship = ship;
-        this.dock = dock;
-        this.startTime = startTime;
-        this.endTime = endTime;
-        this.createdAt = createdAt;
-    }
 
     public Reservation(Ship ship, Dock dock, CustomUser customUser, LocalDateTime startTime, LocalDateTime endTime, LocalDateTime createdAt) {
         this.ship = ship;
@@ -47,6 +40,11 @@ public class Reservation {
         this.startTime = startTime;
         this.endTime = endTime;
         this.createdAt = createdAt;
+        if (dock != null && !dock.isReserved()) {
+            dock.setReservedUntil(endTime);
+        } else {
+            throw new IllegalStateException("Dock is already reserved.");
+        }
     }
 
     public Reservation() {

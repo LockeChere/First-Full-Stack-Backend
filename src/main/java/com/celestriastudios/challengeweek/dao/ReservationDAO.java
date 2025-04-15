@@ -5,8 +5,8 @@ import com.celestriastudios.challengeweek.models.Dock;
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
 import com.celestriastudios.challengeweek.models.user.Reservation;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 
 @Component
@@ -56,18 +56,21 @@ public class ReservationDAO {
         reservation.setEndTime(reservationDTO.getEndTime());
         reservation.setCustomUser(user);
 
-        dock.setReserved(true);
+        dock.setIsReserved(true);
 
         return reservationRepository.save(reservation);
     }
-        //delete reservation
 
+    @Transactional
     public void deleteReservation(Long reservationId) {
         Reservation reservation = reservationRepository.findById(reservationId)
                 .orElseThrow(() -> new RuntimeException("Reservation not found"));
 
         Dock dock = reservation.getDock();
-        dock.setReserved(false);
+        if (dock != null) {
+            dock.setReservedUntil(null);
+        }
+        dock.setIsReserved(false);
         reservation.setDock(null);
         reservationRepository.delete(reservation);
     }

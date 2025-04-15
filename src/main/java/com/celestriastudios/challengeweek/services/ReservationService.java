@@ -8,11 +8,9 @@ import java.util.List;
 
 @Service
 public class ReservationService {
-    private ReservationDAO reservationDAO;
     private ReservationRepository reservationRepository;
 
-    public ReservationService(ReservationDAO reservationDAO, ReservationRepository reservationRepository) {
-        this.reservationDAO = reservationDAO;
+    public ReservationService(ReservationRepository reservationRepository) {
         this.reservationRepository = reservationRepository;
     }
 

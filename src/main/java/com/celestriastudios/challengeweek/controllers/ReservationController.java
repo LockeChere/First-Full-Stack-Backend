@@ -7,14 +7,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController("/reservation")
+@RestController
+@RequestMapping("/reservation")
 public class ReservationController {
     private final ReservationService reservationService;
     private ReservationDAO reservationDAO;
@@ -24,25 +22,23 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
 
-    //get all reservations
 
-    //DIT IS ALLEEN VOOR TESTEN
+    //DIT IS ALLEEN VOOR TESTEN --> Later voor alleen admin
     @GetMapping
-    public ResponseEntity<List<Reservation>> getAllProducts() {
+    public ResponseEntity<List<Reservation>> getAllReservations() {
         List<Reservation> reservations = reservationDAO.getAllReservations();
         return ResponseEntity.ok(reservations);
     }
 
     //get reservations for user specifically
     @GetMapping("/my-reservation")
-    public List<Reservation> getOrdersForLoggedUser() {
+    public List<Reservation> getReservationsForLoggedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String currentUserEmail = authentication.getName();
-
         return reservationService.getOrdersByEmail(currentUserEmail);
     }
 
-    @PreAuthorize("@reservationSecurityService.isReservationOwner(#id, authentication.name)")
+    @PreAuthorize("@reservationService.isReservationOwner(#id, authentication.name)")
     @DeleteMapping("delete/{id}")
     public ResponseEntity<?> deleteReservationForUser(@PathVariable Long id) {
         reservationDAO.deleteReservation(id);
