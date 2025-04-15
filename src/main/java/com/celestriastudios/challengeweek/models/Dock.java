@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
         @GeneratedValue
         private long id;
 
-        private String size; //SMALL MEDIUM LARGE
+        private String size;
 
         private boolean isReserved;
 
