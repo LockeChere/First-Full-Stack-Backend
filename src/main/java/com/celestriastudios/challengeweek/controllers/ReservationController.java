@@ -1,6 +1,7 @@
 package com.celestriastudios.challengeweek.controllers;
 
 import com.celestriastudios.challengeweek.dao.ReservationDAO;
+import com.celestriastudios.challengeweek.dto.ReservationDTO;
 import com.celestriastudios.challengeweek.models.user.Reservation;
 import com.celestriastudios.challengeweek.services.ReservationService;
 import org.springframework.http.ResponseEntity;
@@ -31,11 +32,18 @@ public class ReservationController {
     }
 
     //get reservations for user specifically
-    @GetMapping("/my-reservation")
+    @GetMapping("/myReservation")
     public List<Reservation> getReservationsForLoggedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String currentUserEmail = authentication.getName();
         return reservationService.getOrdersByEmail(currentUserEmail);
+    }
+
+    @PostMapping("/createReservation")
+    public ResponseEntity<String> createReservation(@RequestBody ReservationDTO reservationDTO){
+        System.out.println("CREATE RESERVATION WORKS" + reservationDTO);
+        this.reservationDAO.createReservation(reservationDTO);
+        return ResponseEntity.noContent().build();
     }
 
     @PreAuthorize("@reservationService.isReservationOwner(#id, authentication.name)")

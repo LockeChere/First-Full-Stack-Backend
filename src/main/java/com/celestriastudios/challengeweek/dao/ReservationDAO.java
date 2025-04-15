@@ -6,6 +6,8 @@ import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
 import com.celestriastudios.challengeweek.models.user.Reservation;
 import jakarta.transaction.Transactional;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import java.util.List;
 
@@ -39,9 +41,15 @@ public class ReservationDAO {
         return reservationRepository.findByCustomUserId(userId);
     }
 
-    public Reservation createReservation(Long userId, ReservationDTO reservationDTO) {
-        CustomUser user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+    public Reservation createReservation(ReservationDTO reservationDTO) {
+        UserDetails currentUser = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String email = currentUser.getUsername();
+
+        CustomUser user = this.userRepository.findByEmail(email);
+        if (user == null) {
+            System.out.println("❌ Geen gebruiker gevonden met email: " + email);
+            throw new RuntimeException("User not found");
+        }
 
         Ship ship = shipRepository.findById(reservationDTO.getShipId())
                 .orElseThrow(() -> new RuntimeException("Ship not found"));
