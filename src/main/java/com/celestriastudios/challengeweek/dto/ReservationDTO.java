@@ -1,7 +1,6 @@
 package com.celestriastudios.challengeweek.dto;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
-
 import java.time.LocalDateTime;
 
 public class ReservationDTO {

@@ -23,10 +23,10 @@ public class ShipController {
         return ResponseEntity.ok(ships);
     }
 
-//
-//    @PostMapping("/create")
-//    public ResponseEntity<Ship> createShip(@RequestBody ShipDTO shipDTO) {
-//        shipDAO.createShip(shipDTO);
-//        return ResponseEntity.noContent().build();
-//    }
+    @PostMapping("/create")
+    public ResponseEntity<Ship> createShip(@RequestBody ShipDTO shipDTO) {
+        shipDAO.createShip(shipDTO);
+        return ResponseEntity.noContent().build();
+    }
+
 }

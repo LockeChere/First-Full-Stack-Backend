@@ -5,9 +5,8 @@ import com.celestriastudios.challengeweek.models.Dock;
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
 import com.celestriastudios.challengeweek.models.user.Reservation;
+import com.celestriastudios.challengeweek.services.UserService;
 import jakarta.transaction.Transactional;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import java.util.List;
 
@@ -16,15 +15,16 @@ public class ReservationDAO {
 
     private ReservationDTO reservationDTO;
     private ReservationRepository reservationRepository;
-    private UserRepository userRepository;
     private ShipRepository shipRepository;
     private DockRepository dockRepository;
+    private UserService userService;
 
-    public ReservationDAO(ReservationRepository reservationRepository, UserRepository userRepository, ShipRepository shipRepository, DockRepository dockRepository) {
+
+    public ReservationDAO(ReservationRepository reservationRepository, ShipRepository shipRepository, DockRepository dockRepository, UserService userService) {
         this.reservationRepository = reservationRepository;
-        this.userRepository = userRepository;
         this.shipRepository = shipRepository;
         this.dockRepository = dockRepository;
+        this.userService = userService;
     }
 
     public List<Reservation> getAllReservations() {
@@ -42,15 +42,7 @@ public class ReservationDAO {
     }
 
     public Reservation createReservation(ReservationDTO reservationDTO) {
-        UserDetails currentUser = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        String email = currentUser.getUsername();
-
-        CustomUser user = this.userRepository.findByEmail(email);
-        if (user == null) {
-            System.out.println("❌ Geen gebruiker gevonden met email: " + email);
-            throw new RuntimeException("User not found");
-        }
-
+        CustomUser user = userService.getCurrentUser();
         Ship ship = shipRepository.findById(reservationDTO.getShipId())
                 .orElseThrow(() -> new RuntimeException("Ship not found"));
 

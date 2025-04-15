@@ -55,7 +55,6 @@ public class Seeder {
         CustomUser user6 = new CustomUser("frank@green.com", "password", false, "ROLE_USER", null, greenFaction);
         userRepository.saveAll(List.of(user1, user2, user3, user4, user5, user6));
 
-        // ShipTypes
         ShipType militaryType = new ShipType("Military");
         ShipType normalType = new ShipType("Normal");
         ShipType coolType = new ShipType("Cool");
@@ -91,7 +90,6 @@ public class Seeder {
         user6.setShips(List.of(ship6));
         userRepository.saveAll(List.of(user1, user2, user3, user4, user5, user6));
 
-        // Reservations (hierdoor worden de docks automatisch 'bezet')
         Reservation res1 = new Reservation(ship1, dock1, user1, LocalDateTime.now(), LocalDateTime.now().plusHours(4), LocalDateTime.now());
         Reservation res2 = new Reservation(ship2, dock2, user2, LocalDateTime.now(), LocalDateTime.now().plusDays(2), LocalDateTime.now());
         Reservation res3 = new Reservation(ship3, dock3, user3, LocalDateTime.now(), LocalDateTime.now().plusHours(6), LocalDateTime.now());

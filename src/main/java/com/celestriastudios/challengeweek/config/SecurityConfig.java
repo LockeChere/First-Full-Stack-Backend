@@ -38,7 +38,7 @@ public class SecurityConfig {
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
                         .requestMatchers("/ships","/ships/create", "/docks", "/auth/**").permitAll()
-                        .requestMatchers("/orders").authenticated()
+                        .requestMatchers("/orders", "/reservation/**").authenticated()
                         .requestMatchers("/products/create", "/products/{id}/update", "/products/{id}/delete").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )

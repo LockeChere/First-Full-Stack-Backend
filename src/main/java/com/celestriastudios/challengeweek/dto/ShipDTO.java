@@ -8,15 +8,15 @@ public class ShipDTO {
     public String imgUrl;
     public String size;
     public boolean carryingDangerous;
-    @JsonAlias("ship_type")
-    public ShipType shipType;
 
-    public ShipDTO(String imgUrl, String size, boolean carryingDangerous, ShipType shipType) {
+    @JsonAlias("ship_type_id")
+    public Long shipTypeId;
 
+    public ShipDTO(String imgUrl, String size, boolean carryingDangerous, Long shipTypeId) {
         this.imgUrl = imgUrl;
         this.size = size;
         this.carryingDangerous = carryingDangerous;
-        this.shipType = shipType;
+        this.shipTypeId = shipTypeId;
     }
 
     public ShipDTO() {
@@ -46,11 +46,11 @@ public class ShipDTO {
         this.carryingDangerous = carryingDangerous;
     }
 
-    public ShipType getShipType() {
-        return shipType;
+    public Long getShipTypeId() {
+        return shipTypeId;
     }
 
-    public void setShipType(ShipType shipType) {
-        this.shipType = shipType;
+    public void setShipTypeId(Long shipTypeId) {
+        this.shipTypeId = shipTypeId;
     }
 }

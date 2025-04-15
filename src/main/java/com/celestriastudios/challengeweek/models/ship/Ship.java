@@ -16,14 +16,17 @@ public class Ship {
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
     private CustomUser owner;
+
     private String size;
+
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonManagedReference
     private ShipType shipType;
+
     private String imageUrl;
     private boolean carryingDangerous = false;
 
-    @OneToOne(mappedBy = "ship", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "ship", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
     @JsonBackReference
     private Dock dock;
 
