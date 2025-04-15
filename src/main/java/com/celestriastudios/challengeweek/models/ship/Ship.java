@@ -11,13 +11,11 @@ public class Ship {
 
     @Id
     @GeneratedValue
-    private long id;
-
+    private int id;
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
     private CustomUser owner;
     private String size;
-
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonManagedReference
     private ShipType shipType;
@@ -48,22 +46,20 @@ public class Ship {
         this.dock = dock;
     }
 
-    public long getId() {
+    public Ship(String size, ShipType shipType, String imageUrl, boolean carryingDangerous) {
+        this.size = size;
+        this.shipType = shipType;
+        this.imageUrl = imageUrl;
+        this.carryingDangerous = carryingDangerous;
+    }
+
+    public int getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(int id) {
         this.id = id;
     }
-
-    public Dock getDock() {
-        return dock;
-    }
-
-    public void setDock(Dock dock) {
-        this.dock = dock;
-    }
-
 
     public CustomUser getOwner() {
         return owner;
