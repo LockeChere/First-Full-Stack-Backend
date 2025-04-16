@@ -23,21 +23,21 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
 
-    //DIT IS ALLEEN VOOR TESTEN --> Later voor alleen admin
-    @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @GetMapping("/all")
     public ResponseEntity<List<Reservation>> getAllReservations() {
         List<Reservation> reservations = reservationDAO.getAllReservations();
         return ResponseEntity.ok(reservations);
     }
 
-    @GetMapping("/myReservation")
+    @GetMapping("/my-reservation")
     public List<Reservation> getReservationsForLoggedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String currentUserEmail = authentication.getName();
         return reservationService.getOrdersByEmail(currentUserEmail);
     }
 
-    @PostMapping("/createReservation")
+    @PostMapping("/create-reservation")
     public ResponseEntity<String> createReservation(@RequestBody ReservationDTO reservationDTO){
         System.out.println("CREATE RESERVATION WORKS" + reservationDTO);
         this.reservationDAO.createReservation(reservationDTO);
@@ -45,11 +45,10 @@ public class ReservationController {
     }
 
     @PreAuthorize("hasAuthority('ADMIN')")
-    @DeleteMapping("delete/{id}")
-    public ResponseEntity<?> deleteReservationForUser(@PathVariable Long id) {
+    @DeleteMapping("cancel/{id}")
+    public ResponseEntity<?> cancelReservationForUser(@PathVariable Long id) {
         reservationDAO.deleteReservation(id);
         return ResponseEntity.ok("Reservering verwijderd.");
     }
-
 
 }

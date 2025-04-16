@@ -25,4 +25,6 @@ public class ShipTypeController {
         List<ShipType> shipTypes = shipTypeDAO.getAllShipTypes();
         return ResponseEntity.ok(shipTypes);
     }
+
+
 }
