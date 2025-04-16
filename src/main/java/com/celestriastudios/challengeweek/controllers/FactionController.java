@@ -22,11 +22,4 @@ public class FactionController {
         List<Faction> factions = factionDAO.getAllFactions();
         return ResponseEntity.ok(factions);
     }
-
-
-    @GetMapping("/my-faction")
-    public ResponseEntity<Faction> getMyFaction() {
-        Faction faction = factionDAO.getMyFaction();
-        return ResponseEntity.ok(faction);
-    }
 }

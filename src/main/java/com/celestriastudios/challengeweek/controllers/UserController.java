@@ -1,11 +1,10 @@
 package com.celestriastudios.challengeweek.controllers;
 
 import com.auth0.jwt.JWT;
-import com.celestriastudios.challengeweek.config.JWTUtil;
 import com.celestriastudios.challengeweek.dao.UserDAO;
 import com.celestriastudios.challengeweek.dto.RoleResponse;
+import com.celestriastudios.challengeweek.dto.UserFaction;
 import com.celestriastudios.challengeweek.models.user.Faction;
-import com.celestriastudios.challengeweek.services.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -41,5 +40,12 @@ public class UserController {
     public ResponseEntity<String> setCurrentUserFaction(@RequestBody long factionId) {
         this.userDAO.setCurrentUserFaction(factionId);
         return ResponseEntity.ok("Current user updated");
+    }
+
+    @GetMapping("/faction")
+    public ResponseEntity<UserFaction> getMyFaction() {
+        Faction faction = userDAO.getMyFaction();
+        UserFaction userFaction = new UserFaction(faction.getName(), faction.getId());
+        return ResponseEntity.ok(userFaction);
     }
 }
