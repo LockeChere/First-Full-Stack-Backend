@@ -11,7 +11,6 @@ public class Dock {
     private long id;
 
     private String size;
-
     private boolean maintenance;
 
     @OneToOne(cascade = CascadeType.ALL)
