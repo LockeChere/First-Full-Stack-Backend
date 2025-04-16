@@ -26,7 +26,6 @@ public class Ship {
     private String imageUrl;
     private boolean carryingDangerous = false;
 
-    private boolean isMilitary = false;
 
     @OneToOne(mappedBy = "ship", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
     @JsonBackReference
@@ -108,10 +107,6 @@ public class Ship {
     }
 
     public boolean isMilitary() {
-        return isMilitary;
-    }
-
-    public void setMilitary(boolean military) {
-        isMilitary = military;
+        return shipType != null && shipType.getType().equalsIgnoreCase("military");
     }
 }

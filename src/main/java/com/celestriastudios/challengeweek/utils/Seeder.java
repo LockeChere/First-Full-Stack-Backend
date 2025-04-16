@@ -38,6 +38,7 @@ public class Seeder {
 
     @EventListener
     public void seed(ContextRefreshedEvent event) {
+        System.out.println("🚢 Seeder is running...");
         AuthenticationDTO customUser = new AuthenticationDTO("bob@mail.nl", "Baba123!", true);
         this.authController.register(customUser);
 
