@@ -26,7 +26,8 @@ public class Dock {
 
     public Dock(String size, boolean isReserved, LocalDateTime reservedUntil, boolean maintenance, Ship ship) {
         this.size = size;
-        this.isReserved = isReserved;
+        this.isReserved = reservedUntil != null &&
+                (reservedUntil.isAfter(LocalDateTime.now()) || reservedUntil.isEqual(LocalDateTime.now()));
         this.reservedUntil = reservedUntil;
         this.maintenance = maintenance;
         this.ship = ship;
@@ -34,7 +35,8 @@ public class Dock {
 
     public Dock(String size, boolean isReserved, LocalDateTime reservedUntil, boolean maintenance) {
         this.size = size;
-        this.isReserved = isReserved;
+        this.isReserved = reservedUntil != null &&
+                (reservedUntil.isAfter(LocalDateTime.now()) || reservedUntil.isEqual(LocalDateTime.now()));
         this.reservedUntil = reservedUntil;
         this.maintenance = maintenance;
     }
@@ -68,11 +70,15 @@ public class Dock {
     }
 
 
+//    public boolean isReserved() {
+//        if (reservedUntil != null) {
+//            return reservedUntil.isAfter(LocalDateTime.now()) || reservedUntil.isEqual(LocalDateTime.now());
+//        }
+//        return false;
+//    }
+
     public boolean isReserved() {
-        if (reservedUntil != null) {
-            return reservedUntil.isAfter(LocalDateTime.now()) || reservedUntil.isEqual(LocalDateTime.now());
-        }
-        return false;
+        return isReserved;
     }
 
     public void setIsReserved(boolean reserved) {

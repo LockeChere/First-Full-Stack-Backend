@@ -8,6 +8,8 @@ import com.celestriastudios.challengeweek.models.user.Reservation;
 import com.celestriastudios.challengeweek.services.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
@@ -42,7 +44,10 @@ public class ReservationDAO {
     }
 
     public Reservation createReservation(ReservationDTO reservationDTO) {
-        CustomUser user = userService.getCurrentUser();
+        System.out.println("➡️ Start createReservation");
+
+        CustomUser user = userService.getCurrentUser();;
+
         Ship ship = shipRepository.findById(reservationDTO.getShipId())
                 .orElseThrow(() -> new RuntimeException("Ship not found"));
 
@@ -52,15 +57,19 @@ public class ReservationDAO {
         boolean isDockReserved = dock.isReserved();
 
         if (isDockReserved) {
+
             if (ship.isMilitary()) {
-                // Militaire override: verwijder bestaande reservering
-                Reservation existing = reservationRepository.findByDockId(dock.getId());
-                if (existing != null) {
+
+                List<Reservation> existingReservations = reservationRepository
+                        .findByDockIdAndEndTimeAfter(dock.getId(), LocalDateTime.now());
+
+                for (Reservation existing : existingReservations) {
                     reservationRepository.delete(existing);
-                    System.out.println("🚨 Militaire override: bestaande reservering verwijderd van dock " + dock.getId());
+
                 }
+
             } else {
-                throw new RuntimeException("Dock is already reserved.");
+                throw new RuntimeException("❌ Dock is already reserved.");
             }
         }
 
@@ -72,8 +81,14 @@ public class ReservationDAO {
         reservation.setCustomUser(user);
 
         dock.setIsReserved(true);
+        System.out.println("✅ Dock " + dock.getId() + " status aangepast naar gereserveerd (true)");
 
-        return reservationRepository.save(reservation);
+        dock.setReservedUntil(reservationDTO.getEndTime());
+
+        Reservation saved = reservationRepository.save(reservation);
+        System.out.println("💾 Reservering opgeslagen met ID: " + saved.getId());
+
+        return saved;
     }
 
     @Transactional
