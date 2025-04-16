@@ -43,29 +43,81 @@ public class ReservationDAO {
         return reservationRepository.findByCustomUserId(userId);
     }
 
+//    public Reservation createReservation(ReservationDTO reservationDTO) {
+//        System.out.println("➡️ Start createReservation");
+//
+//        CustomUser user = userService.getCurrentUser();;
+//
+//        Ship ship = shipRepository.findById(reservationDTO.getShipId())
+//                .orElseThrow(() -> new RuntimeException("Ship not found"));
+//
+//
+//        Dock dock = dockRepository.findById(reservationDTO.getDockId())
+//                .orElseThrow(() -> new RuntimeException("Dock not found"));
+//
+//        boolean isDockReserved = dock.isReserved();
+//
+//        if (isDockReserved) {
+//
+//            if (ship.isMilitary()) {
+//
+//                List<Reservation> existingReservations = reservationRepository
+//                        .findByDockIdAndEndTimeAfter(dock.getId(), LocalDateTime.now());
+//
+//                for (Reservation existing : existingReservations) {
+//                    reservationRepository.delete(existing);
+//
+//                }
+//
+//            } else {
+//                throw new RuntimeException("❌ Dock is already reserved.");
+//            }
+//        }
+//
+//        Reservation reservation = new Reservation();
+//        reservation.setShip(ship);
+//        reservation.setDock(dock);
+//        reservation.setStartTime(reservationDTO.getStartTime());
+//        reservation.setEndTime(reservationDTO.getEndTime());
+//        reservation.setCustomUser(user);
+//
+//        dock.setIsReserved(true);
+//        System.out.println("✅ Dock " + dock.getId() + " status aangepast naar gereserveerd (true)");
+//
+//        dock.setReservedUntil(reservationDTO.getEndTime());
+//
+//        Reservation saved = reservationRepository.save(reservation);
+//        System.out.println("💾 Reservering opgeslagen met ID: " + saved.getId());
+//
+//        return saved;
+//    }
+
     public Reservation createReservation(ReservationDTO reservationDTO) {
         System.out.println("➡️ Start createReservation");
 
-        CustomUser user = userService.getCurrentUser();;
+        CustomUser user = userService.getCurrentUser();
 
         Ship ship = shipRepository.findById(reservationDTO.getShipId())
-                .orElseThrow(() -> new RuntimeException("Ship not found"));
+                .orElseThrow(() -> new RuntimeException("❌ Ship not found"));
+
+        System.out.println("Ship ID: " + reservationDTO.getShipId());
 
         Dock dock = dockRepository.findById(reservationDTO.getDockId())
-                .orElseThrow(() -> new RuntimeException("Dock not found"));
+                .orElseThrow(() -> new RuntimeException("❌ Dock not found"));
 
-        boolean isDockReserved = dock.isReserved();
+        reservationRepository.deleteAllByEndTimeBefore(LocalDateTime.now());
+
+        boolean isDockReserved = !reservationRepository
+                .findByDockIdAndEndTimeAfter(dock.getId(), LocalDateTime.now())
+                .isEmpty();
 
         if (isDockReserved) {
-
             if (ship.isMilitary()) {
-
                 List<Reservation> existingReservations = reservationRepository
                         .findByDockIdAndEndTimeAfter(dock.getId(), LocalDateTime.now());
 
                 for (Reservation existing : existingReservations) {
                     reservationRepository.delete(existing);
-
                 }
 
             } else {
@@ -74,36 +126,32 @@ public class ReservationDAO {
         }
 
         Reservation reservation = new Reservation();
+        System.out.println("Ship object: " + ship);
         reservation.setShip(ship);
         reservation.setDock(dock);
         reservation.setStartTime(reservationDTO.getStartTime());
         reservation.setEndTime(reservationDTO.getEndTime());
         reservation.setCustomUser(user);
 
-        dock.setIsReserved(true);
-        System.out.println("✅ Dock " + dock.getId() + " status aangepast naar gereserveerd (true)");
-
-        dock.setReservedUntil(reservationDTO.getEndTime());
-
+        dock.setCurrentShip(ship);
+        dockRepository.save(dock);
         Reservation saved = reservationRepository.save(reservation);
         System.out.println("💾 Reservering opgeslagen met ID: " + saved.getId());
 
         return saved;
     }
 
+
     @Transactional
     public void deleteReservation(Long reservationId) {
         Reservation reservation = reservationRepository.findById(reservationId)
                 .orElseThrow(() -> new RuntimeException("Reservation not found"));
 
-        Dock dock = reservation.getDock();
-        if (dock != null) {
-            dock.setReservedUntil(null);
-        }
-        dock.setIsReserved(false);
         reservation.setDock(null);
+
         reservationRepository.delete(reservation);
     }
+
 
 
 }

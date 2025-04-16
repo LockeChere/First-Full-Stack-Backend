@@ -27,7 +27,7 @@ public class Ship {
     private boolean carryingDangerous = false;
 
 
-    @OneToOne(mappedBy = "ship", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "currentShip", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
     @JsonBackReference
     private Dock dock;
 

@@ -10,8 +10,14 @@ import java.util.List;
 
 @Repository
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
+
     List<Reservation> findByCustomUserId(Long userId);
+
     List<Reservation> findByCustomUserEmail(String email);
+
     Reservation findByDockId(Long dockId);
-    List<Reservation> findByDockIdAndEndTimeAfter(Long dockId, LocalDateTime now);
+
+    List<Reservation> findByDockIdAndEndTimeAfter(Long dockId, LocalDateTime time);
+
+    void deleteAllByEndTimeBefore(LocalDateTime time);
 }

@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 
 @Entity
 public class Reservation {
+
     @Id
     @GeneratedValue
     private long id;
@@ -32,6 +33,8 @@ public class Reservation {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    public Reservation() {
+    }
 
     public Reservation(Ship ship, Dock dock, CustomUser customUser, LocalDateTime startTime, LocalDateTime endTime, LocalDateTime createdAt) {
         this.ship = ship;
@@ -40,14 +43,6 @@ public class Reservation {
         this.startTime = startTime;
         this.endTime = endTime;
         this.createdAt = createdAt;
-        if (dock != null && !dock.isReserved()) {
-            dock.setReservedUntil(endTime);
-        } else {
-            throw new IllegalStateException("Dock is already reserved.");
-        }
-    }
-
-    public Reservation() {
     }
 
     public long getId() {
@@ -57,7 +52,6 @@ public class Reservation {
     public void setId(long id) {
         this.id = id;
     }
-
 
     public Ship getShip() {
         return ship;

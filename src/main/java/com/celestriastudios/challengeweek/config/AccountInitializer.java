@@ -2,37 +2,33 @@ package com.celestriastudios.challengeweek.config;
 
 import com.celestriastudios.challengeweek.dao.UserRepository;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
+import jakarta.annotation.PostConstruct;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 
 @Configuration
 public class AccountInitializer {
 
-    @Bean
-    public CommandLineRunner createDefaultAccounts(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-        return args -> {
-            createAccount(
-                    userRepository,
-                    passwordEncoder,
-                    "admin@testemail.com",
-                    "Ducks123!",
-                    true
-            );
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-            createAccount(
-                    userRepository,
-                    passwordEncoder,
-                    "user@testemail.com",
-                    "Ducks123!",
-                    false
-            );
-        };
+    public AccountInitializer(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    private void createAccount(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                               String email, String password, boolean isAdmin) {
+    @PostConstruct
+    public void init() {
+        createDefaultAccounts();
+    }
+
+    public void createDefaultAccounts() {
+        createAccount("admin@testemail.com", "Ducks123!", true);
+        createAccount("user@testemail.com", "Ducks123!", false);
+    }
+
+    private void createAccount(String email, String password, boolean isAdmin) {
         CustomUser existingUser = userRepository.findByEmail(email);
         if (existingUser == null) {
             CustomUser user = new CustomUser(

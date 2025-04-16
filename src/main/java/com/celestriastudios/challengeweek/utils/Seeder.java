@@ -1,5 +1,6 @@
 package com.celestriastudios.challengeweek.utils;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import com.celestriastudios.challengeweek.controllers.AuthController;
 import com.celestriastudios.challengeweek.dao.*;
 import com.celestriastudios.challengeweek.dto.AuthenticationDTO;
@@ -48,68 +49,59 @@ public class Seeder {
         factionRepository.saveAll(List.of(redFaction, blueFaction, greenFaction));
 
         // Users
-        CustomUser user1 = new CustomUser("alice@red.com", "password", false, "ROLE_USER", null, redFaction);
-        CustomUser user2 = new CustomUser("bob@red.com", "password", true, "ROLE_ADMIN", null, redFaction);
-        CustomUser user3 = new CustomUser("carol@blue.com", "password", false, "ROLE_USER", null, blueFaction);
-        CustomUser user4 = new CustomUser("dave@green.com", "password", false, "ROLE_USER", null, greenFaction);
-        CustomUser user5 = new CustomUser("eve@blue.com", "password", false, "ROLE_USER", null, blueFaction);
-        CustomUser user6 = new CustomUser("frank@green.com", "password", false, "ROLE_USER", null, greenFaction);
-        userRepository.saveAll(List.of(user1, user2, user3, user4, user5, user6));
+        CustomUser user1 = userRepository.findByEmail("user@testemail.com");  // user1
+        CustomUser user2 = userRepository.findByEmail("admin@testemail.com");  // user2
 
+        if (user1 == null || user2 == null) {
+            throw new RuntimeException("Required users not found in the database.");
+        }
         ShipType militaryType = new ShipType("Military");
         ShipType normalType = new ShipType("Normal");
         ShipType coolType = new ShipType("Cool");
         shipTypeRepository.saveAll(List.of(militaryType, normalType, coolType));
 
-        // Lege docks - alleen maintenance of size/toestand ingevuld
-        Dock dock1 = new Dock("SMALL", true, null, false);
-        Dock dock2 = new Dock("MEDIUM", true, null, false);
-        Dock dock3 = new Dock("LARGE", true, null, true);    // bv. ship 3 komt hier, maar dock is under maintenance
-        Dock dock4 = new Dock("SMALL", true, null, false);
-        Dock dock5 = new Dock("MEDIUM", true, null, false);
-        Dock dock6 = new Dock("LARGE", true, null, false);
-        Dock dock7 = new Dock("SMALL", false, null, true);   // niet beschikbaar, in onderhoud
-        Dock dock8 = new Dock("MEDIUM", false, null, false); // leeg, niet gereserveerd
-        Dock dock9 = new Dock("MEDIUM", false, null, false);
-        Dock dock10 = new Dock("MEDIUM", false, null, false);
-        Dock dock11 = new Dock("MEDIUM", false, null, false);
+        Dock dock1 = new Dock("SMALL", false); // vrij
+        Dock dock2 = new Dock("MEDIUM", true); // maintenance
+        Dock dock3 = new Dock("LARGE", false);
+        Dock dock4 = new Dock("SMALL", true);
+        Dock dock5 = new Dock("MEDIUM", false);
+        Dock dock6 = new Dock("LARGE", true);
+        Dock dock7 = new Dock("SMALL", false);
+        Dock dock8 = new Dock("MEDIUM", false);
+        Dock dock9 = new Dock("LARGE", false);
+        Dock dock10 = new Dock("MEDIUM", true);
+        Dock dock11 = new Dock("SMALL", false);
+        Dock dock12 = new Dock("MEDIUM", false);
+        dockRepository.saveAll(List.of(dock1, dock2, dock3, dock4, dock5, dock6, dock7, dock8, dock9, dock10, dock11, dock12));
 
-        dockRepository.saveAll(List.of(dock1, dock2, dock3, dock4, dock5, dock6, dock7, dock8, dock9, dock10, dock11));
 
-        // Schepen koppelen aan users
-        Ship ship1 = new Ship(user1, "SMALL", normalType, "img1.png", false, null);
-        Ship ship2 = new Ship(user2, "MEDIUM", militaryType, "img2.png", true, null);
-        Ship ship3 = new Ship(user3, "LARGE", normalType, "img3.png", false, null);
-        Ship ship4 = new Ship(user4, "SMALL", militaryType, "img4.png", true, null);
-        Ship ship5 = new Ship(user5, "MEDIUM", normalType, "img5.png", false, null);
-        Ship ship6 = new Ship(user6, "LARGE", militaryType, "img6.png", true, null);
-        shipRepository.saveAll(List.of(ship1, ship2, ship3, ship4, ship5, ship6));
+// Ships gebruiker 1
+        Ship user1ship1 = new Ship(user1, "SMALL", normalType, "user1-ship1.png", false, null);
+        if (user1ship1 == null || dock1 == null || user1 == null) {
+            System.out.println("Er is een fout met de entiteiten!");
+        }
 
-        // Ships aan users
-        //hallo
-        user1.setShips(List.of(ship1));
-        user2.setShips(List.of(ship2));
-        user3.setShips(List.of(ship3));
-        user4.setShips(List.of(ship4));
-        user5.setShips(List.of(ship5));
-        user6.setShips(List.of(ship6));
-        userRepository.saveAll(List.of(user1, user2, user3, user4, user5, user6));
+        Ship user1ship2 = new Ship(user1, "MEDIUM", normalType, "user1-ship2.png", false, null);
+        Ship user1ship3 = new Ship(user1, "LARGE", coolType, "user1-ship3.png", false, null);
 
-        Reservation res1 = new Reservation(ship1, dock1, user1, LocalDateTime.now(), LocalDateTime.now().plusHours(4), LocalDateTime.now());
-        Reservation res2 = new Reservation(ship2, dock2, user2, LocalDateTime.now(), LocalDateTime.now().plusDays(2), LocalDateTime.now());
-        Reservation res3 = new Reservation(ship3, dock3, user3, LocalDateTime.now(), LocalDateTime.now().plusHours(6), LocalDateTime.now());
-        Reservation res4 = new Reservation(ship4, dock4, user4, LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now());
-        Reservation res5 = new Reservation(ship5, dock5, user5, LocalDateTime.now(), LocalDateTime.now().plusDays(3), LocalDateTime.now());
-        Reservation res6 = new Reservation(ship6, dock6, user6, LocalDateTime.now(), LocalDateTime.now().plusHours(8), LocalDateTime.now());
-        reservationRepository.saveAll(List.of(res1, res2, res3, res4, res5, res6));
+// Ships gebruiker 2
+        Ship user2ship1 = new Ship(user2, "MEDIUM", normalType, "user2-ship1.png", true, null); // gevaarlijk
+        Ship user2ship2 = new Ship(user2, "LARGE", militaryType, "user2-ship2.png", false, null);
+        shipRepository.saveAll(List.of(user1ship1, user1ship2, user1ship3, user2ship1, user2ship2));
 
-        // Reservations koppelen aan users
+
+// Reserveringen voor gebruiker 1
+        Reservation res1 = new Reservation(user1ship1, dock1, user1, LocalDateTime.now().minusHours(1), LocalDateTime.now().plusHours(5), LocalDateTime.now());
+        Reservation res2 = new Reservation(user1ship2, dock5, user1, LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now());
+
+// Reservering voor gebruiker 2
+        Reservation res3 = new Reservation(user2ship2, dock3, user2, LocalDateTime.now().minusHours(3), LocalDateTime.now().plusHours(8), LocalDateTime.now());
+        reservationRepository.saveAll(List.of(res1, res2, res3));
+
+
+        // Koppel reserveringen aan users
         user1.setReservations(List.of(res1));
         user2.setReservations(List.of(res2));
-        user3.setReservations(List.of(res3));
-        user4.setReservations(List.of(res4));
-        user5.setReservations(List.of(res5));
-        user6.setReservations(List.of(res6));
-        userRepository.saveAll(List.of(user1, user2, user3, user4, user5, user6));
+        userRepository.saveAll(List.of(user1, user2));
     }
 }

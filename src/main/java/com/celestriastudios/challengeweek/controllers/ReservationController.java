@@ -39,7 +39,7 @@ public class ReservationController {
 
     @PostMapping("/create-reservation")
     public ResponseEntity<String> createReservation(@RequestBody ReservationDTO reservationDTO){
-        System.out.println("CREATE RESERVATION WORKS" + reservationDTO);
+        System.out.println("Received ReservationDTO: " + reservationDTO);
         this.reservationDAO.createReservation(reservationDTO);
         return ResponseEntity.noContent().build();
     }
