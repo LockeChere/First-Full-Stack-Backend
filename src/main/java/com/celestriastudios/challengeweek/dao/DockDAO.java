@@ -24,19 +24,19 @@ public class DockDAO {
         return docks;
     }
 
-    public Dock getDockById(Long id) {
-        return dockRepository.findById(id).orElse(null);
-    }
-
-    public Dock setMaintenance(Long id, boolean maintenance) {
-        Optional<Dock> dock = dockRepository.findById(id);
-        if (dock.isPresent()) {
-            Dock existingDock = dock.get();
-            existingDock.setMaintenance(maintenance);
-            this.dockRepository.save(existingDock);
-        }
-        return dock.get();
-    }
+//    public Dock getDockById(Long id) {
+//        return dockRepository.findById(id).orElse(null);
+//    }
+//
+//    public Dock setMaintenance(Long id, boolean maintenance) {
+//        Optional<Dock> dock = dockRepository.findById(id);
+//        if (dock.isPresent()) {
+//            Dock existingDock = dock.get();
+//            existingDock.setMaintenance(maintenance);
+//            this.dockRepository.save(existingDock);
+//        }
+//        return dock.get();
+//    }
 
     public boolean releaseDock(Long dockId) {
         Optional<Dock> dockOptional = dockRepository.findById(dockId);
@@ -121,49 +121,49 @@ public class DockDAO {
         }
         return false;
     }
-
-    public boolean canParkWithDangerousGoods(Long dockId) {
-        Optional<Dock> optionalDock = dockRepository.findById(dockId);
-        boolean noDockFound = optionalDock.isEmpty();
-        if (noDockFound) return false;
-
-        long leftDockId = dockId - 1;
-        long rightDockId = dockId + 1;
-
-        Optional<Dock> leftDockOpt = dockRepository.findById(leftDockId);
-        Optional<Dock> rightDockOpt = dockRepository.findById(rightDockId);
-
-        boolean leftReserved = leftDockOpt.isPresent() && leftDockOpt.get().isReserved();
-        boolean rightReserved = rightDockOpt.isPresent() && rightDockOpt.get().isReserved();
-
-        return !leftReserved && !rightReserved;
-    }
-
-    public boolean canParkNormalShip(Long dockId) {
-        Optional<Dock> optionalDock = dockRepository.findById(dockId);
-        boolean noDockFound = optionalDock.isEmpty();
-        if (noDockFound) return false;
-
-        long leftDockId = dockId - 1;
-        long rightDockId = dockId + 1;
-
-        Optional<Dock> leftDockOpt = dockRepository.findById(leftDockId);
-        if (leftDockOpt.isPresent()) {
-            Ship leftShip = leftDockOpt.get().getShip();
-            if (leftShip != null && leftShip.isCarryingDangerous()) {
-                return false;
-            }
-        }
-
-        Optional<Dock> rightDockOpt = dockRepository.findById(rightDockId);
-        if (rightDockOpt.isPresent()) {
-            Ship rightShip = rightDockOpt.get().getShip();
-            if (rightShip != null && rightShip.isCarryingDangerous()) {
-                return false;
-            }
-        }
-        return true;
-    }
+//
+//    public boolean canParkWithDangerousGoods(Long dockId) {
+//        Optional<Dock> optionalDock = dockRepository.findById(dockId);
+//        boolean noDockFound = optionalDock.isEmpty();
+//        if (noDockFound) return false;
+//
+//        long leftDockId = dockId - 1;
+//        long rightDockId = dockId + 1;
+//
+//        Optional<Dock> leftDockOpt = dockRepository.findById(leftDockId);
+//        Optional<Dock> rightDockOpt = dockRepository.findById(rightDockId);
+//
+//        boolean leftReserved = leftDockOpt.isPresent() && leftDockOpt.get().isReserved();
+//        boolean rightReserved = rightDockOpt.isPresent() && rightDockOpt.get().isReserved();
+//
+//        return !leftReserved && !rightReserved;
+//    }
+//
+//    public boolean canParkNormalShip(Long dockId) {
+//        Optional<Dock> optionalDock = dockRepository.findById(dockId);
+//        boolean noDockFound = optionalDock.isEmpty();
+//        if (noDockFound) return false;
+//
+//        long leftDockId = dockId - 1;
+//        long rightDockId = dockId + 1;
+//
+//        Optional<Dock> leftDockOpt = dockRepository.findById(leftDockId);
+//        if (leftDockOpt.isPresent()) {
+//            Ship leftShip = leftDockOpt.get().getShip();
+//            if (leftShip != null && leftShip.isCarryingDangerous()) {
+//                return false;
+//            }
+//        }
+//
+//        Optional<Dock> rightDockOpt = dockRepository.findById(rightDockId);
+//        if (rightDockOpt.isPresent()) {
+//            Ship rightShip = rightDockOpt.get().getShip();
+//            if (rightShip != null && rightShip.isCarryingDangerous()) {
+//                return false;
+//            }
+//        }
+//        return true;
+//    }
 
 
 }
