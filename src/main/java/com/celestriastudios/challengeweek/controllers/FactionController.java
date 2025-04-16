@@ -24,4 +24,6 @@ public class FactionController {
         List<Faction> factions = factionDAO.getAllFactions();
         return ResponseEntity.ok(factions);
     }
+
+    //faction creeeren voor de user (GEBRUIK getcustomuser uit de userservice)
 }

@@ -23,12 +23,6 @@ public class ShipController {
         this.shipRepository = shipRepository;
     }
 
-    @GetMapping
-    public ResponseEntity<List<Ship>> getAllShips() {
-        List<Ship> ships = shipDAO.getAllShips();
-        return ResponseEntity.ok(ships);
-    }
-
 
     @GetMapping("/my-ships")
     public List<Ship> getMyShips() {

@@ -26,5 +26,4 @@ public class ShipTypeController {
         return ResponseEntity.ok(shipTypes);
     }
 
-
 }

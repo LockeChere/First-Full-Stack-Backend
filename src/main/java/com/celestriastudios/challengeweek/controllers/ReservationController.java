@@ -44,11 +44,13 @@ public class ReservationController {
         return ResponseEntity.noContent().build();
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
     @DeleteMapping("cancel/{id}")
     public ResponseEntity<?> cancelReservationForUser(@PathVariable Long id) {
         reservationDAO.deleteReservation(id);
         return ResponseEntity.ok("Reservering verwijderd.");
     }
+
+    //delete reservation voor admins
+
 
 }
