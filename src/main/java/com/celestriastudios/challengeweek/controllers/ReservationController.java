@@ -44,7 +44,7 @@ public class ReservationController {
         return ResponseEntity.noContent().build();
     }
 
-    @PreAuthorize("@reservationService.isReservationOwner(#id, authentication.name)")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @DeleteMapping("delete/{id}")
     public ResponseEntity<?> deleteReservationForUser(@PathVariable Long id) {
         reservationDAO.deleteReservation(id);

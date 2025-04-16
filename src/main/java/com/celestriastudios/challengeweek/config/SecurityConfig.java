@@ -39,7 +39,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests((auth) -> auth
                         .requestMatchers("/ships","/ships/create", "/docks", "/docks/**", "/auth/**").permitAll()
                         .requestMatchers("/orders", "/reservation/createReservation", "/reservation/myReservation").authenticated()
-                        .requestMatchers("/reservation/delete/{id}", "/products/{id}/update", "/products/{id}/delete").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/reservation/delete/{id}").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .build();

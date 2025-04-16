@@ -4,6 +4,7 @@ import com.celestriastudios.challengeweek.dao.DockDAO;
 import com.celestriastudios.challengeweek.models.Dock;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -23,6 +24,7 @@ public class DockController {
         return ResponseEntity.ok(docks);
     }
 
+    @PreAuthorize("hasAuthority('ADMIN')")
     @GetMapping("/dockinformation")
     public ResponseEntity<?> getDockInformation(@RequestParam(required = false) Long id) {
 
@@ -39,6 +41,7 @@ public class DockController {
         }
     }
 
+    @PreAuthorize("hasAuthority('ADMIN')")
     @DeleteMapping("/dockinformation")
     public ResponseEntity<String> releaseDock(@RequestParam Long id) {
         boolean success = dockDAO.releaseDock(id);
@@ -50,6 +53,7 @@ public class DockController {
         }
     }
 
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PutMapping("/dockinformation/maintenance")
     public ResponseEntity<String> setDockToMaintenance(@RequestParam Long id) {
         boolean success = dockDAO.setDockToMaintenance(id);
