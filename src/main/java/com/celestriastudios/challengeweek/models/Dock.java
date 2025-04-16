@@ -12,6 +12,7 @@ public class Dock {
 
     private String size;
     private boolean maintenance;
+    private long level;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "ship_id", referencedColumnName = "id", nullable = true)
@@ -24,9 +25,10 @@ public class Dock {
         this.currentShip = currentShip;
     }
 
-    public Dock(String size, boolean maintenance) {
+    public Dock(String size, boolean maintenance, long level) {
         this.size = size;
         this.maintenance = maintenance;
+        this.level = level;
     }
 
     public Dock() {
@@ -62,5 +64,13 @@ public class Dock {
 
     public void setMaintenance(boolean maintenance) {
         this.maintenance = maintenance;
+    }
+
+    public long getLevel() {
+        return level;
+    }
+
+    public void setLevel(long level) {
+        this.level = level;
     }
 }

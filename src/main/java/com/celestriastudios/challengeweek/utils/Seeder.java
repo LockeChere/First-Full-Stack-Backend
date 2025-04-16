@@ -60,19 +60,32 @@ public class Seeder {
         ShipType coolType = new ShipType("Cool");
         shipTypeRepository.saveAll(List.of(militaryType, normalType, coolType));
 
-        Dock dock1 = new Dock("SMALL", false); // vrij
-        Dock dock2 = new Dock("MEDIUM", true); // maintenance
-        Dock dock3 = new Dock("LARGE", false);
-        Dock dock4 = new Dock("SMALL", true);
-        Dock dock5 = new Dock("MEDIUM", false);
-        Dock dock6 = new Dock("LARGE", true);
-        Dock dock7 = new Dock("SMALL", false);
-        Dock dock8 = new Dock("MEDIUM", false);
-        Dock dock9 = new Dock("LARGE", false);
-        Dock dock10 = new Dock("MEDIUM", true);
-        Dock dock11 = new Dock("SMALL", false);
-        Dock dock12 = new Dock("MEDIUM", false);
-        dockRepository.saveAll(List.of(dock1, dock2, dock3, dock4, dock5, dock6, dock7, dock8, dock9, dock10, dock11, dock12));
+        Dock dock101 = new Dock("SMALL", false, 1); // vrij
+        Dock dock102 = new Dock("MEDIUM", true, 1); // maintenance
+        Dock dock103 = new Dock("LARGE", false, 1);
+        Dock dock104 = new Dock("SMALL", true, 1);
+        Dock dock105 = new Dock("MEDIUM", false, 1);
+        Dock dock106 = new Dock("LARGE", true, 1);
+        Dock dock107 = new Dock("SMALL", false, 1);
+        Dock dock108 = new Dock("MEDIUM", false, 1);
+        Dock dock109 = new Dock("LARGE", false, 1);
+        Dock dock110 = new Dock("MEDIUM", true, 1);
+        Dock dock111 = new Dock("SMALL", false, 1);
+        Dock dock112 = new Dock("MEDIUM", false, 1);
+
+        Dock dock201 = new Dock("SMALL", false, 2); // vrij
+        Dock dock202 = new Dock("MEDIUM", true, 2); // maintenance
+        Dock dock203 = new Dock("LARGE", false, 2);
+        Dock dock204 = new Dock("SMALL", true, 2);
+        Dock dock205 = new Dock("MEDIUM", false, 2);
+        Dock dock206 = new Dock("LARGE", true, 2);
+        Dock dock207 = new Dock("SMALL", false, 2);
+        Dock dock208 = new Dock("MEDIUM", false, 2);
+        Dock dock209 = new Dock("LARGE", false, 2);
+        Dock dock210 = new Dock("MEDIUM", true, 2);
+        Dock dock211 = new Dock("SMALL", false, 2);
+        Dock dock212 = new Dock("MEDIUM", false, 2);
+        dockRepository.saveAll(List.of(dock101, dock102, dock103, dock104, dock105, dock106, dock107, dock108, dock109, dock110, dock111, dock112, dock201, dock202, dock203, dock204, dock205, dock206, dock207, dock208, dock209, dock210, dock211, dock212));
 
 
 // Ships gebruiker 1
@@ -87,11 +100,11 @@ public class Seeder {
 
 
 // Reserveringen voor gebruiker 1
-        Reservation res1 = new Reservation(user1ship1, dock1, user1, LocalDateTime.now().minusHours(1), LocalDateTime.now().plusHours(5), LocalDateTime.now());
-        Reservation res2 = new Reservation(user1ship2, dock5, user1, LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now());
+        Reservation res1 = new Reservation(user1ship1, dock101, user1, LocalDateTime.now().minusHours(1), LocalDateTime.now().plusHours(5), LocalDateTime.now());
+        Reservation res2 = new Reservation(user1ship2, dock105, user1, LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now());
 
 // Reservering voor gebruiker 2
-        Reservation res3 = new Reservation(user2ship2, dock3, user2, LocalDateTime.now().minusHours(3), LocalDateTime.now().plusHours(8), LocalDateTime.now());
+        Reservation res3 = new Reservation(user2ship2, dock103, user2, LocalDateTime.now().minusHours(3), LocalDateTime.now().plusHours(8), LocalDateTime.now());
         reservationRepository.saveAll(List.of(res1, res2, res3));
 
 
