@@ -8,6 +8,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 public class CustomUser {
@@ -63,7 +64,7 @@ public class CustomUser {
     }
 
     public Faction getFaction() {
-        return faction;
+        return Objects.requireNonNullElseGet(faction, Faction::new);
     }
 
     public void setFaction(Faction faction) {
