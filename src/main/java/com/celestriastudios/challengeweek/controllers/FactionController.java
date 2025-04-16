@@ -23,7 +23,7 @@ public class FactionController {
         return ResponseEntity.ok(factions);
     }
 
-    //faction creëren voor de user (GEBRUIK getcustomuser uit de userservice)
+
     @GetMapping("/my-faction")
     public ResponseEntity<Faction> getMyFaction() {
         Faction faction = factionDAO.getMyFaction();

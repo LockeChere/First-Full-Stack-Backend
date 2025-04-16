@@ -15,13 +15,10 @@ import org.springframework.web.server.ResponseStatusException;
 @CrossOrigin(origins = "http://localhost:4200")
 @RequestMapping("/user")
 public class UserController {
-    private final UserService userService;
-    private final JWTUtil jwtTokenUtil;
+
     private final UserDAO userDAO;
 
-    public UserController(UserService userService, JWTUtil jwtTokenUtil, UserDAO userDAO) {
-        this.userService = userService;
-        this.jwtTokenUtil = jwtTokenUtil;
+    public UserController(UserDAO userDAO) {
         this.userDAO = userDAO;
     }
 
@@ -33,7 +30,6 @@ public class UserController {
                     HttpStatus.BAD_REQUEST, "No token provided"
             );
         } else {
-
             String role = JWT.decode(token).getClaim("role").asString();
             roleResponse.setRole(role);
 

@@ -1,5 +1,6 @@
 package com.celestriastudios.challengeweek.dao;
 
+import com.celestriastudios.challengeweek.config.JWTUtil;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
 import com.celestriastudios.challengeweek.models.user.Faction;
 import com.celestriastudios.challengeweek.services.UserService;
@@ -15,10 +16,10 @@ public class UserDAO {
     private FactionRepository factionRepository;
     private UserService userService;
 
-    public UserDAO(FactionRepository factionRepository, UserRepository userRepository, UserService userService) {
+    public UserDAO(UserService userService, FactionRepository factionRepository, UserRepository userRepository) {
+        this.userService = userService;
         this.factionRepository = factionRepository;
         this.userRepository = userRepository;
-        this.userService = userService;
     }
 
     public void setCurrentUserFaction(long id) {
@@ -26,6 +27,7 @@ public class UserDAO {
         Optional<Faction> requestedFaction = this.factionRepository.findById(id);
         if (requestedFaction.isPresent()) {
             currentUser.setFaction(requestedFaction.get());
+            this.userRepository.save(currentUser);
         }
         else {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Faction not found");
