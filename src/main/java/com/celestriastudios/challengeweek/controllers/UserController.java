@@ -2,7 +2,9 @@ package com.celestriastudios.challengeweek.controllers;
 
 import com.auth0.jwt.JWT;
 import com.celestriastudios.challengeweek.config.JWTUtil;
+import com.celestriastudios.challengeweek.dao.UserDAO;
 import com.celestriastudios.challengeweek.dto.RoleResponse;
+import com.celestriastudios.challengeweek.models.user.Faction;
 import com.celestriastudios.challengeweek.services.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +17,12 @@ import org.springframework.web.server.ResponseStatusException;
 public class UserController {
     private final UserService userService;
     private final JWTUtil jwtTokenUtil;
+    private final UserDAO userDAO;
 
-    public UserController(UserService userService, JWTUtil jwtTokenUtil) {
+    public UserController(UserService userService, JWTUtil jwtTokenUtil, UserDAO userDAO) {
         this.userService = userService;
         this.jwtTokenUtil = jwtTokenUtil;
+        this.userDAO = userDAO;
     }
 
     @PostMapping("/role")
@@ -35,5 +39,11 @@ public class UserController {
 
             return ResponseEntity.ok(roleResponse);
         }
+    }
+
+    @PostMapping("/faction")
+    public ResponseEntity<String> setCurrentUserFaction(@RequestBody long factionId) {
+        this.userDAO.setCurrentUserFaction(factionId);
+        return ResponseEntity.ok("Current user updated");
     }
 }
