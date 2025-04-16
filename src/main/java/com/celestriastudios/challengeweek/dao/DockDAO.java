@@ -47,15 +47,12 @@ public class DockDAO {
                 Reservation reservation = reservationRepository.findByDockId(dockId);
                 if (reservation != null) {
                     reservationRepository.delete(reservation);
-//                    System.out.println("Reservering voor dock " + dockId + " is verwijderd.");
                 }
 
                 dock.setIsReserved(false);
                 dockRepository.save(dock);
-//                System.out.println("Dock " + dockId + " is nu vrij.");
                 return true;
             } else {
-//                System.out.println("Dock " + dockId + " was al niet gereserveerd.");
                 return false;
             }
         }

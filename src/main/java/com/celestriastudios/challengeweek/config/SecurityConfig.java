@@ -38,8 +38,8 @@ public class SecurityConfig {
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
                         .requestMatchers("/ships","/ships/create", "/docks", "/docks/**", "/auth/**").permitAll()
-                        .requestMatchers("/orders").authenticated()
-                        .requestMatchers("/products/create", "/products/{id}/update", "/products/{id}/delete").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/orders", "/reservation/createReservation", "/reservation/myReservation").authenticated()
+                        .requestMatchers("/reservation/delete/{id}", "/products/{id}/update", "/products/{id}/delete").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .build();
