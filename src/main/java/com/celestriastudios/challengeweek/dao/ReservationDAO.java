@@ -125,6 +125,8 @@ public class ReservationDAO {
             }
         }
 
+        //ADD A CHECK TO SEE IF THE SHIP.SIZE == DOCK.SIZE
+
         Reservation reservation = new Reservation();
         System.out.println("Ship object: " + ship);
         reservation.setShip(ship);
