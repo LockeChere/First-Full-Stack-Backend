@@ -65,28 +65,5 @@ public class DockController {
         }
     }
 
-//    @PreAuthorize("hasAuthority('ADMIN')")
-//    @PatchMapping("/parking-allowed")
-//    public ResponseEntity<String> canShipParkWithDangerousGoods(@RequestParam Long dockId) {
-//        boolean canPark = dockDAO.canParkWithDangerousGoods(dockId);
-//
-//        if (canPark) {
-//            return ResponseEntity.ok("Ship with dangerous goods can park at dock " + dockId + ".");
-//        } else {
-//            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Cannot park due to reserved adjacent docks.");
-//        }
-//    }
-//
-//    @PreAuthorize("hasAuthority('ADMIN')")
-//    @GetMapping("/parking-allowed-normal")
-//    public ResponseEntity<String> canNormalShipPark(@RequestParam Long dockId) {
-//        boolean canPark = dockDAO.canParkNormalShip(dockId);
-//        if (canPark) {
-//            return ResponseEntity.ok("Normal ship can park at dock " + dockId + ".");
-//        } else {
-//            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Cannot park next to dangerous goods.");
-//        }
-//    }
-
 
 }
