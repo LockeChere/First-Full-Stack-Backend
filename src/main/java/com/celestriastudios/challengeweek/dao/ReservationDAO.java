@@ -125,7 +125,9 @@ public class ReservationDAO {
             }
         }
 
-        //ADD A CHECK TO SEE IF THE SHIP.SIZE == DOCK.SIZE
+        if (!ship.getSize().equals(dock.getSize())) {
+            throw new RuntimeException("Ship size does not match this dock size.");
+        }
 
         Reservation reservation = new Reservation();
         System.out.println("Ship object: " + ship);
