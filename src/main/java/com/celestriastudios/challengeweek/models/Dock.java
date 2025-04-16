@@ -67,6 +67,7 @@ public class Dock {
         this.ship = ship;
     }
 
+
     public boolean isReserved() {
         if (reservedUntil != null) {
             return reservedUntil.isAfter(LocalDateTime.now()) || reservedUntil.isEqual(LocalDateTime.now());
