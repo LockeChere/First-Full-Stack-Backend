@@ -42,7 +42,7 @@ public class DockController {
     }
 
     @PreAuthorize("hasAuthority('ADMIN')")
-    @DeleteMapping("/dockinformation")
+    @DeleteMapping("/release-dock")
     public ResponseEntity<String> releaseDock(@RequestParam Long id) {
         boolean success = dockDAO.releaseDock(id);
 
@@ -65,6 +65,7 @@ public class DockController {
         }
     }
 
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/dockinformation/canpark")
     public ResponseEntity<String> canShipParkWithDangerousGoods(@RequestParam Long dockId) {
 
@@ -77,6 +78,7 @@ public class DockController {
         }
     }
 
+    @PreAuthorize("hasAuthority('ADMIN')")
     @GetMapping("/dockinformation/canparknormal")
     public ResponseEntity<String> canNormalShipPark(@RequestParam Long dockId) {
         boolean canPark = dockDAO.canParkNormalShip(dockId);

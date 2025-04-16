@@ -37,9 +37,9 @@ public class SecurityConfig {
                 .userDetailsService(userService)
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
-                        .requestMatchers("/ships","/ships/create", "/docks", "/docks/**", "/auth/**").permitAll()
-                        .requestMatchers("/orders", "/reservation/createReservation", "/reservation/myReservation").authenticated()
-                        .requestMatchers("/reservation/delete/{id}").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/ships", "/docks", "/docks/**", "/auth/**").permitAll()
+                        .requestMatchers("/orders","/ships/create", "/reservation/createReservation", "/reservation/myReservation", "/reservation/myReservation").authenticated()
+                        .requestMatchers("/reservation/delete/{id}", "/docks/dockinformation","/docks/release-dock", "/docks/dockinformation/maintenance", "/docks/dockinformation/canpark", "/docks/dockinformation/canparknormal").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .build();
