@@ -1,6 +1,5 @@
 package com.celestriastudios.challengeweek.dto;
 
-import com.fasterxml.jackson.annotation.JsonAlias;
 import java.time.LocalDateTime;
 
 public class ReservationDTO {
@@ -8,9 +7,6 @@ public class ReservationDTO {
     public long dockId;
     public LocalDateTime startTime;
     public LocalDateTime endTime;
-
-    @JsonAlias("user_id")
-    public long userId;
 
     public ReservationDTO(LocalDateTime startTime, LocalDateTime endTime) {
         this.startTime = startTime;
@@ -33,10 +29,6 @@ public class ReservationDTO {
         this.endTime = endTime;
     }
 
-    public long getUserId() {
-        return userId;
-    }
-
     public long getShipId() {
         return shipId;
     }
@@ -53,7 +45,4 @@ public class ReservationDTO {
         this.dockId = dockId;
     }
 
-    public void setUserId(long userId) {
-        this.userId = userId;
-    }
 }

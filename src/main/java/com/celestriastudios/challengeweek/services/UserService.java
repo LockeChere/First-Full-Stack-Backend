@@ -40,6 +40,7 @@ public class UserService implements UserDetailsService {
             System.out.println("❌ Geen gebruiker gevonden met email: " + email);
             throw new RuntimeException("User not found");
         }
+        System.out.println("Authenticated principal: " + currentUser);
         return user;
     }
 
