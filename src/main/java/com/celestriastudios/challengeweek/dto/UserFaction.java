@@ -1,10 +1,10 @@
 package com.celestriastudios.challengeweek.dto;
 
-public class UserFactionResponse {
+public class UserFaction {
     public String name;
     public long id;
 
-    public UserFactionResponse(String name, long id) {
+    public UserFaction(String name, long id) {
         this.name = name;
         this.id = id;
     }

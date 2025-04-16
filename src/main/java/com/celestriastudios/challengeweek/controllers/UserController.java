@@ -1,12 +1,10 @@
 package com.celestriastudios.challengeweek.controllers;
 
 import com.auth0.jwt.JWT;
-import com.celestriastudios.challengeweek.config.JWTUtil;
 import com.celestriastudios.challengeweek.dao.UserDAO;
 import com.celestriastudios.challengeweek.dto.RoleResponse;
-import com.celestriastudios.challengeweek.dto.UserFactionResponse;
+import com.celestriastudios.challengeweek.dto.UserFaction;
 import com.celestriastudios.challengeweek.models.user.Faction;
-import com.celestriastudios.challengeweek.services.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -45,9 +43,9 @@ public class UserController {
     }
 
     @GetMapping("/faction")
-    public ResponseEntity<UserFactionResponse> getMyFaction() {
+    public ResponseEntity<UserFaction> getMyFaction() {
         Faction faction = userDAO.getMyFaction();
-        UserFactionResponse userFactionResponse = new UserFactionResponse(faction.getName(), faction.getId());
-        return ResponseEntity.ok(userFactionResponse);
+        UserFaction userFaction = new UserFaction(faction.getName(), faction.getId());
+        return ResponseEntity.ok(userFaction);
     }
 }

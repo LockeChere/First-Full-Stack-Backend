@@ -4,7 +4,9 @@ import com.celestriastudios.challengeweek.config.JWTUtil;
 import com.celestriastudios.challengeweek.dao.UserRepository;
 import com.celestriastudios.challengeweek.dto.AuthenticationDTO;
 import com.celestriastudios.challengeweek.dto.LoginResponse;
+import com.celestriastudios.challengeweek.dto.UserFaction;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
+import com.celestriastudios.challengeweek.models.user.Faction;
 import com.celestriastudios.challengeweek.services.CredentialValidator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -66,7 +68,10 @@ public class AuthController {
         );
         String token = jwtUtil.generateToken(registeredCustomUser.getEmail(), registeredCustomUser.getRole());
         userDAO.save(registeredCustomUser);
-        LoginResponse loginResponse = new LoginResponse(registeredCustomUser.getEmail(), token, role);
+
+        Faction faction = registeredCustomUser.getFaction();
+
+        LoginResponse loginResponse = new LoginResponse(registeredCustomUser.getEmail(), token, role, new UserFaction(faction.getName(), faction.getId()));
 
         return ResponseEntity.ok(loginResponse);
     }
@@ -87,7 +92,10 @@ public class AuthController {
 
             String role = customUser.getRole();
             String token = jwtUtil.generateToken(body.email, role);
-            LoginResponse loginResponse = new LoginResponse(customUser.getEmail(), token, role);
+
+            Faction faction = customUser.getFaction();
+
+            LoginResponse loginResponse = new LoginResponse(customUser.getEmail(), token, role, new UserFaction(faction.getName(), faction.getId()));
 
             return ResponseEntity.ok(loginResponse);
 
