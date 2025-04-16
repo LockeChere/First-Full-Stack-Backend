@@ -77,10 +77,6 @@ public class Seeder {
 
 // Ships gebruiker 1
         Ship user1ship1 = new Ship(user1, "SMALL", normalType, "user1-ship1.png", false, null);
-        if (user1ship1 == null || dock1 == null || user1 == null) {
-            System.out.println("Er is een fout met de entiteiten!");
-        }
-
         Ship user1ship2 = new Ship(user1, "MEDIUM", normalType, "user1-ship2.png", false, null);
         Ship user1ship3 = new Ship(user1, "LARGE", coolType, "user1-ship3.png", false, null);
 

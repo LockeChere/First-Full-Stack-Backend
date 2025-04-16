@@ -24,6 +24,13 @@ public class DockController {
         return ResponseEntity.ok(docks);
     }
 
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Dock> getDockById(@PathVariable Long id) {
+        Dock dock = dockDAO.getDockById(id);
+        return ResponseEntity.ok(dock);
+    }
+
     @PreAuthorize("hasAuthority('ADMIN')")
     @GetMapping("/all-docks")
     public ResponseEntity<?> getDockInformation(@RequestParam(required = false) Long id) {

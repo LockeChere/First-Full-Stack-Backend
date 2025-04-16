@@ -19,6 +19,7 @@ public class DockDAO {
         this.reservationRepository = reservationRepository;
     }
 
+
     public List<Dock> getAllDocks() {
         List<Dock> docks = dockRepository.findAll();
         return docks;
