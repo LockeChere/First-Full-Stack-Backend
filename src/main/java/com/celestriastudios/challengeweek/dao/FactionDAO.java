@@ -25,13 +25,5 @@ public class FactionDAO {
         return factions;
     }
 
-    public Faction getMyFaction() {
-        CustomUser currentUser = userService.getCurrentUser();
-        Optional<Faction> requestedFaction = factionRepository.findByCustomUsersContaining(currentUser);
-        if(requestedFaction.isPresent()) {
-            return requestedFaction.get();
-        } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Faction not found");
-        }
-    }
+
 }

@@ -33,4 +33,9 @@ public class UserDAO {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Faction not found");
         }
     }
+
+    public Faction getMyFaction() {
+        CustomUser currentUser = userService.getCurrentUser();
+        return  currentUser.getFaction();
+    }
 }
