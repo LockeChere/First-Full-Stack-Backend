@@ -86,6 +86,7 @@ public class Seeder {
         shipRepository.saveAll(List.of(ship1, ship2, ship3, ship4, ship5, ship6));
 
         // Ships aan users
+        //hallo
         user1.setShips(List.of(ship1));
         user2.setShips(List.of(ship2));
         user3.setShips(List.of(ship3));
