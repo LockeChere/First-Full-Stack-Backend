@@ -124,7 +124,8 @@ public class DockDAO {
 
     public boolean canParkWithDangerousGoods(Long dockId) {
         Optional<Dock> optionalDock = dockRepository.findById(dockId);
-        if (optionalDock.isEmpty()) return false;
+        boolean noDockFound = optionalDock.isEmpty();
+        if (noDockFound) return false;
 
         long leftDockId = dockId - 1;
         long rightDockId = dockId + 1;
@@ -139,8 +140,9 @@ public class DockDAO {
     }
 
     public boolean canParkNormalShip(Long dockId) {
-        Optional<Dock> dockOpt = dockRepository.findById(dockId);
-        if (dockOpt.isEmpty()) return false;
+        Optional<Dock> optionalDock = dockRepository.findById(dockId);
+        boolean noDockFound = optionalDock.isEmpty();
+        if (noDockFound) return false;
 
         long leftDockId = dockId - 1;
         long rightDockId = dockId + 1;
