@@ -34,10 +34,12 @@ public class ShipDAO {
         CustomUser user = userService.getCurrentUser();
         ShipType shipType = shipTypeRepository.findById(shipDTO.shipTypeId)
                 .orElseThrow(() -> new RuntimeException("ShipType not found"));
+        System.out.println("Create ship called: " + shipType.getType());
         Ship createdShip = new Ship(
-                shipDTO.imgUrl,
+                user,
+                shipDTO.getSize(),
                 shipType,
-                shipDTO.size,
+                shipDTO.getImgUrl(),
                 shipDTO.carryingDangerous
         );
         createdShip.setCustomUser(user);

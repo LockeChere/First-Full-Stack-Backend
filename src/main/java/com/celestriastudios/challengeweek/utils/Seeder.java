@@ -89,13 +89,13 @@ public class Seeder {
 
 
 // Ships gebruiker 1
-        Ship user1ship1 = new Ship(user1, "SMALL", normalType, "user1-ship1.png", false, null);
-        Ship user1ship2 = new Ship(user1, "MEDIUM", normalType, "user1-ship2.png", false, null);
-        Ship user1ship3 = new Ship(user1, "LARGE", coolType, "user1-ship3.png", false, null);
+        Ship user1ship1 = new Ship(user1, "SMALL", normalType, "user1-ship1.png", false);
+        Ship user1ship2 = new Ship(user1, "MEDIUM", normalType, "user1-ship2.png", false);
+        Ship user1ship3 = new Ship(user1, "LARGE", coolType, "user1-ship3.png", false);
 
 // Ships gebruiker 2
-        Ship user2ship1 = new Ship(user2, "MEDIUM", normalType, "user2-ship1.png", true, null); // gevaarlijk
-        Ship user2ship2 = new Ship(user2, "LARGE", militaryType, "user2-ship2.png", false, null);
+        Ship user2ship1 = new Ship(user2, "MEDIUM", normalType, "user2-ship1.png", true); // gevaarlijk
+        Ship user2ship2 = new Ship(user2, "LARGE", militaryType, "user2-ship2.png", false);
         shipRepository.saveAll(List.of(user1ship1, user1ship2, user1ship3, user2ship1, user2ship2));
 
 

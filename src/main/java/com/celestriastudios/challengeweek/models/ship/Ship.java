@@ -26,11 +26,6 @@ public class Ship {
     private String imageUrl;
     private boolean carryingDangerous = false;
 
-
-    @OneToOne(mappedBy = "currentShip", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
-    @JsonBackReference
-    private Dock dock;
-
     public Ship() {
     }
 
@@ -42,14 +37,6 @@ public class Ship {
         this.carryingDangerous = carryingDangerous;
     }
 
-    public Ship(CustomUser customUser, String size, ShipType shipType, String imageUrl, boolean carryingDangerous, Dock dock) {
-        this.customUser = customUser;
-        this.size = size;
-        this.shipType = shipType;
-        this.imageUrl = imageUrl;
-        this.carryingDangerous = carryingDangerous;
-        this.dock = dock;
-    }
 
     public Ship(String size, ShipType shipType, String imageUrl, boolean carryingDangerous) {
         this.size = size;
