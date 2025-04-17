@@ -8,7 +8,9 @@ public class ReservationDTO {
     public LocalDateTime startTime;
     public LocalDateTime endTime;
 
-    public ReservationDTO(LocalDateTime startTime, LocalDateTime endTime) {
+    public ReservationDTO(long shipId, long dockId, LocalDateTime startTime, LocalDateTime endTime) {
+        this.shipId = shipId;
+        this.dockId = dockId;
         this.startTime = startTime;
         this.endTime = endTime;
     }

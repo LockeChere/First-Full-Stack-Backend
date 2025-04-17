@@ -9,6 +9,7 @@ import com.celestriastudios.challengeweek.dao.UserDAO;
 import com.celestriastudios.challengeweek.dto.RoleResponse;
 import com.celestriastudios.challengeweek.dto.UserFaction;
 import com.celestriastudios.challengeweek.models.user.Faction;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +19,8 @@ import org.springframework.web.server.ResponseStatusException;
 @CrossOrigin(origins = "http://localhost:4200")
 @RequestMapping("/user")
 public class UserController {
+    @Value("${jwt.secret}")
+    private String jwtSecret;
 
     private final UserDAO userDAO;
 
@@ -34,7 +37,7 @@ public class UserController {
             );
         } else {
             try {
-                Algorithm algorithm = Algorithm.HMAC256("${jwt.secret}");
+                Algorithm algorithm = Algorithm.HMAC256(jwtSecret);
                 JWTVerifier verifier = JWT.require(algorithm).build();
                 DecodedJWT decodedJWT = verifier.verify(token);
 

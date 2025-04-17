@@ -3,6 +3,7 @@ package com.celestriastudios.challengeweek.models.user;
 import com.celestriastudios.challengeweek.models.Dock;
 import com.celestriastudios.challengeweek.models.ship.Ship;
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -17,11 +18,11 @@ public class Reservation {
     private long id;
 
     @ManyToOne
-    @JsonBackReference
+    @JsonManagedReference
     private Ship ship;
 
     @ManyToOne
-    @JsonBackReference
+    @JsonManagedReference
     private Dock dock;
 
     @ManyToOne

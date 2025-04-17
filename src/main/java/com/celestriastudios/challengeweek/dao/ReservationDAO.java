@@ -156,6 +156,11 @@ public class ReservationDAO {
         reservationRepository.delete(reservation);
     }
 
+    public List<Reservation> getActiveReservationsByDockId(Long dockId) {
+        List<Reservation> reservations = reservationRepository.findByDockIdAndEndTimeAfter(dockId, LocalDateTime.now());
+        return reservations;
+    }
+
 
 
 }

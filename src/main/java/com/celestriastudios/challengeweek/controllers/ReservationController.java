@@ -53,4 +53,10 @@ public class ReservationController {
     //delete reservation voor admins
 
 
+    @GetMapping("/active/dock/{id}")
+    public ResponseEntity<List<Reservation>> getActiveReservationByDockID(@PathVariable Long id) {
+        List<Reservation> reservations = reservationDAO.getActiveReservationsByDockId(id);
+        return ResponseEntity.ok(reservations);
+    }
+
 }
