@@ -1,6 +1,10 @@
 package com.celestriastudios.challengeweek.controllers;
 
 import com.auth0.jwt.JWT;
+import com.auth0.jwt.JWTVerifier;
+import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.auth0.jwt.interfaces.DecodedJWT;
 import com.celestriastudios.challengeweek.dao.UserDAO;
 import com.celestriastudios.challengeweek.dto.RoleResponse;
 import com.celestriastudios.challengeweek.dto.UserFaction;
@@ -29,10 +33,18 @@ public class UserController {
                     HttpStatus.BAD_REQUEST, "No token provided"
             );
         } else {
-            String role = JWT.decode(token).getClaim("role").asString();
-            roleResponse.setRole(role);
+            try {
+                Algorithm algorithm = Algorithm.HMAC256("${jwt.secret}");
+                JWTVerifier verifier = JWT.require(algorithm).build();
+                DecodedJWT decodedJWT = verifier.verify(token);
 
-            return ResponseEntity.ok(roleResponse);
+                String role = decodedJWT.getClaim("role").asString();
+                roleResponse.setRole(role);
+
+                return ResponseEntity.ok(roleResponse);
+            } catch (JWTVerificationException e) {
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token", e);
+            }
         }
     }
 
