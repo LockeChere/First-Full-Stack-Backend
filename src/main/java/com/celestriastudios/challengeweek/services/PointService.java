@@ -4,6 +4,7 @@ import com.celestriastudios.challengeweek.dao.PointTransactionRepository;
 import com.celestriastudios.challengeweek.models.user.CustomUser;
 import com.celestriastudios.challengeweek.models.user.PointTransaction;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -18,6 +19,7 @@ public class PointService {
         this.userService = userService;
     }
 
+    @Transactional
     public void awardChewbaccaPoint() {
         CustomUser user = userService.getCurrentUser();
         PointTransaction pointTransaction = new PointTransaction(user, 1, "Chewbacca-bonus");

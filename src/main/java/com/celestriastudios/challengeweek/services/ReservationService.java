@@ -7,6 +7,7 @@ import com.celestriastudios.challengeweek.dto.ReservationDTO;
 import com.celestriastudios.challengeweek.models.user.Reservation;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ReservationService {
@@ -39,6 +40,7 @@ public class ReservationService {
         return new Reservation(ship, dock, user, dto.getStartTime(), dto.getEndTime(), java.time.LocalDateTime.now());
     }
 
+    @Transactional
     public Reservation createReservationAndAward(ReservationDTO dto) {
         Reservation entity = toEntity(dto);
         Reservation saved = reservationRepository.save(entity);
