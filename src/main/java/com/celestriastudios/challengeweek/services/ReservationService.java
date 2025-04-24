@@ -1,13 +1,12 @@
 package com.celestriastudios.challengeweek.services;
 
-import com.celestriastudios.challengeweek.dao.ReservationRepository;
-import com.celestriastudios.challengeweek.dao.ShipRepository;
-import com.celestriastudios.challengeweek.dao.DockRepository;
+import com.celestriastudios.challengeweek.dao.*;
 import com.celestriastudios.challengeweek.dto.ReservationDTO;
+import com.celestriastudios.challengeweek.models.user.CustomUser;
+import com.celestriastudios.challengeweek.models.user.PointTransaction;
 import com.celestriastudios.challengeweek.models.user.Reservation;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ReservationService {
@@ -15,20 +14,23 @@ public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final ShipRepository shipRepository;
     private final DockRepository dockRepository;
-    private final PointService pointService;
     private final UserService userService;
+    private final PointTransactionRepository pointTransactionRepository;
+    private final UserRepository userRepository;
 
     public ReservationService(ReservationRepository reservationRepository,
                               ShipRepository shipRepository,
                               DockRepository dockRepository,
-                              PointService pointService,
-                              UserService userService) {
+                              UserService userService,
+                              PointTransactionRepository pointTransactionRepository,
+                              UserRepository userRepository) {
 
         this.reservationRepository = reservationRepository;
         this.shipRepository = shipRepository;
         this.dockRepository = dockRepository;
-        this.pointService = pointService;
         this.userService = userService;
+        this.pointTransactionRepository = pointTransactionRepository;
+        this.userRepository = userRepository;
     }
 
     public Reservation toEntity(ReservationDTO dto) {
@@ -40,11 +42,17 @@ public class ReservationService {
         return new Reservation(ship, dock, user, dto.getStartTime(), dto.getEndTime(), java.time.LocalDateTime.now());
     }
 
-    @Transactional
     public Reservation createReservationAndAward(ReservationDTO dto) {
         Reservation entity = toEntity(dto);
         Reservation saved = reservationRepository.save(entity);
-        pointService.awardChewbaccaPoint();
+
+        CustomUser user = userService.getCurrentUser();
+        PointTransaction pointTransaction = new PointTransaction(user, 1, "Chewbacca-bonus");
+        pointTransactionRepository.save(pointTransaction);
+
+        user.setPoints(user.getPoints() + 1);
+        userRepository.save(user);
+
         return saved;
     }
 
