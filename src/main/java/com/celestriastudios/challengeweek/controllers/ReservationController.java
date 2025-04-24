@@ -16,7 +16,7 @@ import java.util.List;
 @RequestMapping("/reservation")
 public class ReservationController {
     private final ReservationService reservationService;
-    private ReservationDAO reservationDAO;
+    private final ReservationDAO reservationDAO;
 
     public ReservationController(ReservationDAO reservationDAO, ReservationService reservationService) {
         this.reservationDAO = reservationDAO;
@@ -37,21 +37,11 @@ public class ReservationController {
         return reservationService.getOrdersByEmail(currentUserEmail);
     }
 
-    @PostMapping("/create-reservation")
-    public ResponseEntity<String> createReservation(@RequestBody ReservationDTO reservationDTO){
-        System.out.println("Received ReservationDTO: " + reservationDTO);
-        this.reservationDAO.createReservation(reservationDTO);
-        return ResponseEntity.noContent().build();
-    }
-
     @DeleteMapping("/cancel/{id}")
     public ResponseEntity<?> cancelReservationForUser(@PathVariable Long id) {
         reservationDAO.deleteReservation(id);
         return ResponseEntity.ok("Reservering verwijderd.");
     }
-
-    //delete reservation voor admins
-
 
     @GetMapping("/active/dock/{id}")
     public ResponseEntity<List<Reservation>> getActiveReservationByDockID(@PathVariable Long id) {
@@ -59,4 +49,9 @@ public class ReservationController {
         return ResponseEntity.ok(reservations);
     }
 
+    @PostMapping("/create-reservation")
+    public ResponseEntity<Void> createReservation(@RequestBody ReservationDTO reservationDTO){
+        reservationService.createReservationAndAward(reservationDTO);
+        return ResponseEntity.noContent().build();
+    }
 }

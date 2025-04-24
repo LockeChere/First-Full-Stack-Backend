@@ -5,8 +5,11 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.celestriastudios.challengeweek.controllers.UserController;
 import com.celestriastudios.challengeweek.dao.UserDAO;
 import com.celestriastudios.challengeweek.dto.RoleResponse;
+import com.celestriastudios.challengeweek.services.PointService;
+import com.celestriastudios.challengeweek.services.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
@@ -22,11 +25,17 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class TestUserController {
     @Mock
     private UserDAO userDAO;
+    @Mock
+    private UserService userService;
+    @Mock
+    private PointService pointService;
+
+    @InjectMocks
+    private UserController userController;
 
     @Test
     public void should_return_role_from_valid_token() {
         // Arrange
-        UserController userController = new UserController(this.userDAO);
         String role = "ADMIN_ROLE";
 
         String token = JWT.create()
@@ -44,7 +53,6 @@ public class TestUserController {
     @Test
     public void should_throw_exception_for_invalid_token_secret() {
         // Arrange
-        UserController userController = new UserController(this.userDAO);
 
         String invalidToken = JWT.create()
                 .withClaim("role", "ADMIN_ROLE")

@@ -9,11 +9,18 @@ import com.celestriastudios.challengeweek.dao.UserDAO;
 import com.celestriastudios.challengeweek.dto.RoleResponse;
 import com.celestriastudios.challengeweek.dto.UserFaction;
 import com.celestriastudios.challengeweek.models.user.Faction;
+import com.celestriastudios.challengeweek.models.user.PointTransaction;
+import com.celestriastudios.challengeweek.services.PointService;
+import com.celestriastudios.challengeweek.services.UserService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
@@ -23,9 +30,13 @@ public class UserController {
     private String jwtSecret;
 
     private final UserDAO userDAO;
+    private final PointService pointService;
+    private final UserService userService;
 
-    public UserController(UserDAO userDAO) {
+    public UserController(UserDAO userDAO, PointService pointService, UserService userService) {
         this.userDAO = userDAO;
+        this.pointService = pointService;
+        this.userService = userService;
     }
 
     @PostMapping("/role")
@@ -62,5 +73,15 @@ public class UserController {
         Faction faction = userDAO.getMyFaction();
         UserFaction userFaction = new UserFaction(faction.getName(), faction.getId());
         return ResponseEntity.ok(userFaction);
+    }
+
+    @GetMapping("/points")
+    public List<PointTransaction> getMyPoints() {
+        return pointService.getMyPointsHistory();
+    }
+
+    @GetMapping("/points/total")
+    public Map<String, Integer> getTotalPoints() {
+        return Collections.singletonMap("points", userService.getCurrentUser().getPoints());
     }
 }

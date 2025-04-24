@@ -35,6 +35,9 @@ public class CustomUser {
     @JsonManagedReference
     private List<Reservation> reservations;
 
+    @Column()
+    private int points = 0;
+
     public CustomUser(String email, String password, boolean isAdmin, String role, List<Ship> ships, Faction faction) {
         this.email = email;
         this.password = password;
@@ -121,5 +124,13 @@ public class CustomUser {
 
     public void setShips(List<Ship> ships) {
         this.ships = ships;
+    }
+
+    public int getPoints() {
+        return points;
+    }
+
+    public void setPoints(int points) {
+        this.points = points;
     }
 }
